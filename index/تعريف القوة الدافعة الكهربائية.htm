@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>نشاط تفاعلي | القوة الدافعة الكهربائية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#C06C84;
+  --accent:#F8B195;
+  --soft:#FFF0F5;
+  --text:#4A4A4A;
+  --ok:#7A9E7E;
+  --bad:#C94C4C;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Alexandria',sans-serif;}
+
+body{
+  height:100vh;
+  width:100vw;
+  background:linear-gradient(135deg,#FFF5F8,#FDEFF4);
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:110px 1fr 80px;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:30px;
+  font-weight:800;
+  color:var(--primary);
+}
+
+main{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:30px;
+  padding:20px 60px;
+  align-items:center;
+}
+
+.card{
+  background:var(--soft);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 6px 18px rgba(192,108,132,0.15);
+}
+
+.card h2{
+  font-size:20px;
+  font-weight:800;
+  margin-bottom:8px;
+  color:var(--primary);
+}
+
+.card p{
+  font-size:18px;
+  line-height:1.9;
+  font-weight:600;
+  color:var(--text);
+}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:14px;
+}
+
+.option{
+  border:2px solid #F3D1DC;
+  border-radius:18px;
+  padding:15px;
+  background:#fff;
+  cursor:pointer;
+  transition:0.3s;
+  display:flex;
+  gap:10px;
+}
+
+.option:hover{
+  border-color:var(--primary);
+  transform:translateY(-2px);
+}
+
+.option.correct{
+  background:#F3FAF4;
+  border-color:var(--ok);
+}
+
+.option.wrong{
+  background:#FDECEC;
+  border-color:var(--bad);
+}
+
+.bullet{
+  background:var(--primary);
+  color:#fff;
+  width:28px;
+  height:28px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+.text{
+  font-size:17px;
+  line-height:1.8;
+  font-weight:700;
+}
+
+.feedback{
+  margin-top:10px;
+  font-size:17px;
+  font-weight:700;
+}
+
+.definition{
+  margin-top:12px;
+  padding:15px;
+  border-radius:15px;
+  background:#F0E6FF;
+  display:none;
+  font-size:17px;
+  line-height:1.9;
+}
+
+button{
+  margin-top:12px;
+  border:none;
+  border-radius:15px;
+  padding:12px;
+  background:var(--primary);
+  color:white;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#A65C74;
+}
+
+.image-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+}
+
+.image-box img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+footer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<header>استنتج مفهوم القوة الدافعة الكهربائية</header>
+
+<main>
+
+<section>
+
+<div class="card">
+<h2>اختاري العبارة الصحيحة</h2>
+<p>
+بعد مقارنة قراءة الفولتميتر في الدائرة المفتوحة والمغلقة،
+ما التفسير الصحيح للقوة الدافعة الكهربائية؟
+</p>
+
+<div class="options">
+
+<div class="option" onclick="selectOption(this,false)">
+<div class="bullet">A</div>
+<div class="text">هي شدة التيار الذي يمر في الدائرة عند غلق المفتاح.</div>
+</div>
+
+<div class="option" onclick="selectOption(this,true)">
+<div class="bullet">B</div>
+<div class="text">هي فرق الجهد بين طرفي المصدر في الدائرة المفتوحة وتمثل الطاقة لكل شحنة.</div>
+</div>
+
+<div class="option" onclick="selectOption(this,false)">
+<div class="bullet">C</div>
+<div class="text">هي مقاومة داخلية تزيد قيمة الجهد دائمًا عند غلق الدائرة.</div>
+</div>
+
+</div>
+
+<div class="feedback" id="feedback"></div>
+
+<div class="definition" id="definition">
+يمكن تعريف القوة الدافعة الكهربائية بأنها فرق الجهد بين طرفي المصدر في الدائرة المفتوحة،
+وهي مقدار الطاقة التي يعطيها المصدر لكل شحنة مقدارها 1 كولوم.
+</div>
+
+<button onclick="resetChoice()">إعادة المحاولة</button>
+
+</div>
+
+</section>
+
+<section class="image-box">
+<img src="YOUR_IMAGE_HERE.png">
+</section>
+
+</main>
+
+<footer>نشاط تفاعلي • تصميم أنثوي أنيق • حفظ تلقائي للاختيار</footer>
+
+<script>
+const KEY="emf_feminine_choice";
+
+function selectOption(element,isCorrect){
+localStorage.setItem(KEY,isCorrect);
+
+document.querySelectorAll(".option").forEach(opt=>{
+opt.classList.remove("correct","wrong");
+});
+
+if(isCorrect){
+element.classList.add("correct");
+document.getElementById("feedback").innerHTML="🌸 إجابة صحيحة";
+document.getElementById("definition").style.display="block";
+}else{
+element.classList.add("wrong");
+document.getElementById("feedback").innerHTML="💗 أعيدي التفكير";
+document.getElementById("definition").style.display="none";
+}
+}
+
+function resetChoice(){
+localStorage.removeItem(KEY);
+document.querySelectorAll(".option").forEach(opt=>{
+opt.classList.remove("correct","wrong");
+});
+document.getElementById("feedback").innerHTML="";
+document.getElementById("definition").style.display="none";
+}
+
+window.onload=function(){
+const saved=localStorage.getItem(KEY);
+if(saved==="true"){
+selectOption(document.querySelectorAll(".option")[1],true);
+}
+};
+</script>
+
+</body>
+</html>

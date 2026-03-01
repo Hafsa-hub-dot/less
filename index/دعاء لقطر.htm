@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>أدعية لقطر الحبيبة</title>
+
+  <!-- خطوط عربية إسلامية (اختياري إنترنت) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#0f172a;
+      --muted:#6b7280;
+      --maroon:#7a1f3d;
+      --gold:#c8a24a;
+      --line:#e5e7eb;
+
+      --paper:#fffdf8;
+      --paper2:#fff8ef;
+      --shadow: 0 22px 60px rgba(15,23,42,.12);
+      --radius: 26px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      background:
+        radial-gradient(1000px 360px at 75% 5%, rgba(122,31,61,.08), transparent 60%),
+        radial-gradient(900px 320px at 15% 95%, rgba(200,162,74,.10), transparent 55%),
+        #fff;
+      font-family: "Amiri","Traditional Arabic","Tahoma",serif;
+      color:var(--ink);
+    }
+
+    .shell{
+      width:min(1020px, 96vw);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(10px);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      background: rgba(255,255,255,.75);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .flag{
+      width:46px;height:30px;border-radius:10px;border:1px solid var(--line);
+      background:
+        linear-gradient(90deg, #ffffff 0 46%, transparent 46%),
+        repeating-linear-gradient(135deg, var(--maroon) 0 10px, var(--maroon) 10px 14px);
+      position:relative;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .flag::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(90deg, #fff 0 44%, transparent 44%);
+      opacity:.95;
+    }
+
+    .title{
+      display:flex; flex-direction:column; gap:2px; min-width:0;
+    }
+    .title h1{
+      margin:0;
+      font-family:"Reem Kufi","Amiri",serif;
+      font-size:20px;
+      font-weight:800;
+      color:var(--maroon);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      letter-spacing:.2px;
+    }
+    .title .sub{
+      font-size:12px;
+      font-weight:800;
+      color:var(--muted);
+    }
+
+    .badge{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:900;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    main{ padding:18px 16px 10px; }
+
+    /* المسرح */
+    .stage{
+      border:1px dashed rgba(122,31,61,.28);
+      border-radius:28px;
+      min-height:320px;
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.35)),
+        radial-gradient(900px 260px at 20% 0%, rgba(200,162,74,.11), transparent 60%),
+        radial-gradient(900px 260px at 80% 100%, rgba(122,31,61,.10), transparent 60%);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* بطاقة المخطوطة */
+    .scrollWrap{
+      width:100%;
+      display:flex;
+      align-items:center;
+    }
+    .scrollWrap.right{justify-content:flex-end}
+    .scrollWrap.left{justify-content:flex-start}
+
+    .scroll{
+      width:min(820px, 100%);
+      border-radius:26px;
+      position:relative;
+      padding:22px 22px 18px;
+      background:
+        linear-gradient(180deg, var(--paper), var(--paper2)),
+        radial-gradient(900px 280px at 50% 0%, rgba(200,162,74,.10), transparent 60%);
+      border:1px solid rgba(200,162,74,.55);
+      box-shadow: 0 16px 38px rgba(0,0,0,.10);
+      overflow:hidden;
+    }
+
+    /* إطار زخرفي لطيف (بدون تعقيد) */
+    .scroll::before{
+      content:"";
+      position:absolute; inset:12px;
+      border-radius:20px;
+      border:1px solid rgba(122,31,61,.20);
+      pointer-events:none;
+      background:
+        radial-gradient(12px 12px at 10% 10%, rgba(122,31,61,.18), transparent 65%),
+        radial-gradient(12px 12px at 90% 10%, rgba(200,162,74,.22), transparent 65%),
+        radial-gradient(12px 12px at 10% 90%, rgba(200,162,74,.22), transparent 65%),
+        radial-gradient(12px 12px at 90% 90%, rgba(122,31,61,.18), transparent 65%);
+    }
+
+    /* لفافتين جانبيتين */
+    .roller{
+      position:absolute;
+      top:18px;
+      bottom:18px;
+      width:16px;
+      border-radius:999px;
+      background: linear-gradient(180deg, rgba(200,162,74,.65), rgba(122,31,61,.55));
+      opacity:.55;
+    }
+    .roller.r{ inset-inline-end:14px; }
+    .roller.l{ inset-inline-start:14px; }
+
+    .dua{
+      margin:0;
+      font-size:30px;
+      line-height:2.05;
+      font-weight:800;
+      color:#0b1220;
+      text-align:right;
+      position:relative;
+      z-index:1;
+      letter-spacing:.2px;
+    }
+    .scrollWrap.left .dua{
+      text-align:left;
+      direction:rtl;
+    }
+
+    /* حركة دخول راقية */
+    .enterR{ animation: inR .65s cubic-bezier(.2,.9,.2,1) both; }
+    .enterL{ animation: inL .65s cubic-bezier(.2,.9,.2,1) both; }
+
+    @keyframes inR{
+      from{ opacity:0; transform: translateX(70px) scale(.985); filter: blur(1.2px); }
+      to  { opacity:1; transform: translateX(0)    scale(1);     filter: blur(0); }
+    }
+    @keyframes inL{
+      from{ opacity:0; transform: translateX(-70px) scale(.985); filter: blur(1.2px); }
+      to  { opacity:1; transform: translateX(0)     scale(1);    filter: blur(0); }
+    }
+
+    .outR{ animation: outR .28s ease both; }
+    .outL{ animation: outL .28s ease both; }
+    @keyframes outR{ from{opacity:1; transform:translateX(0)} to{opacity:0; transform:translateX(40px)} }
+    @keyframes outL{ from{opacity:1; transform:translateX(0)} to{opacity:0; transform:translateX(-40px)} }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      padding:14px 16px 18px;
+    }
+    button{
+      font-family:"Reem Kufi","Amiri",serif;
+      font-size:16px;
+      font-weight:900;
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      transition:.12s transform,.12s background,.12s border-color;
+      user-select:none;
+    }
+    button:hover{transform:translateY(-1px)}
+    .primary{
+      background:var(--maroon);
+      border-color:var(--maroon);
+      color:#fff;
+    }
+    .ghost{
+      background:rgba(255,255,255,.65);
+    }
+
+    @media (max-width:520px){
+      .dua{font-size:23px; line-height:1.95}
+      .stage{min-height:290px}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="flag" aria-hidden="true"></div>
+        <div class="title">
+          <h1>أدعية لقطر الحبيبة</h1>
+          <div class="sub">ضغطة واحدة • دعاء جديد • دخول يمين ثم يسار</div>
+        </div>
+      </div>
+      <div class="badge" id="badge">دعاء 1</div>
+    </header>
+
+    <main>
+      <div class="stage">
+        <div class="scrollWrap right" id="wrap">
+          <div class="scroll" id="scroll">
+            <span class="roller l" aria-hidden="true"></span>
+            <span class="roller r" aria-hidden="true"></span>
+            <p class="dua" id="dua"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="controls">
+      <button class="primary" id="next">دعاء جديد</button>
+      <button class="ghost" id="copy">نسخ</button>
+      <button class="ghost" id="reset">إعادة</button>
+    </div>
+  </div>
+
+  <script>
+    const duas = [
+      "اللهم احفظ قطر الحبيبة، وأدم عليها نعمةَ الأمنِ والأمانِ والاستقرار.",
+      "اللهم اجعل قطرَ بلدًا آمنًا مطمئنًا، وارزق أهلَها الخيرَ والبركةَ والسكينة.",
+      "اللهم احمِ قطرَ من كل سوء، وادفع عنها الفتنَ ما ظهر منها وما بطن.",
+      "اللهم بارك لقطر في أهلِها ورزقِها، ووفق قيادتَها لكل خير، واجعلها دارَ سلامٍ ونفع.",
+      "اللهم اكتب لقطر دوامَ الطمأنينة، وزِدها رفعةً وازدهارًا، واجعل مستقبلَها خيرًا وبركة.",
+      "اللهم وفّق أبناءَ قطر وبناتِها للعلمِ النافع والعملِ الصالح، واجعلهم ذخراً لوطنهم.",
+      "اللهم اجمع قلوبَ أهلِ قطر على المحبةِ والوحدة، وأدم بينهم الرحمةَ والألفة.",
+      "اللهم اجعل رمضانَ شهرَ خيرٍ وبركةٍ على قطر، وتقبّل دعاءَ أهلِها وطلابِها."
+    ];
+
+    const badge = document.getElementById("badge");
+    const duaEl = document.getElementById("dua");
+    const wrap = document.getElementById("wrap");
+    const scroll = document.getElementById("scroll");
+
+    let i = 0;
+    let side = 0; // 0 يمين، 1 يسار
+
+    function render(initial=false){
+      badge.textContent = "دعاء " + (i + 1);
+      duaEl.textContent = duas[i];
+
+      wrap.classList.toggle("right", side === 0);
+      wrap.classList.toggle("left",  side === 1);
+
+      scroll.classList.remove("enterR","enterL");
+      scroll.classList.add(side === 0 ? "enterR" : "enterL");
+
+      if(initial) return;
+    }
+
+    function nextDua(){
+      // خروج ثم دخول من الجهة الأخرى
+      const outClass = side === 0 ? "outL" : "outR";
+      scroll.classList.remove("outL","outR");
+      scroll.classList.add(outClass);
+
+      setTimeout(() => {
+        scroll.classList.remove("outL","outR");
+
+        const prev = i;
+        if(duas.length > 1){
+          do { i = Math.floor(Math.random() * duas.length); }
+          while(i === prev);
+        }
+        side = 1 - side;
+        render();
+      }, 210);
+    }
+
+    document.getElementById("next").addEventListener("click", nextDua);
+
+    document.getElementById("copy").addEventListener("click", async () => {
+      const text = duas[i];
+      try{
+        await navigator.clipboard.writeText(text);
+      }catch(e){
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      i = 0; side = 0;
+      render(true);
+    });
+
+    render(true);
+  </script>
+</body>
+</html>

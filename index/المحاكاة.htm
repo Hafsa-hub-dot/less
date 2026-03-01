@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>نشاط تفاعلي • القوة الدافعة الكهربائية الحثية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e5e7eb;
+  --soft:#f8fafc;
+  --shadow: 0 18px 46px rgba(2,6,23,.10);
+  --radius: 18px;
+
+  /* كحلي + تركواز (واجهة عامة) */
+  --navy:#0B3C5D;
+  --navy2:#072C45;
+  --teal:#1CA7A6;
+  --teal2:#0F8E8C;
+
+  /* ===== ألوان المحاكاة (قرميدي ↔ دم غزانبي) ===== */
+  --simBorder:#7A1022;   /* إطار غزانبي عميق */
+  --simBG:#E9D9DA;       /* خلفية فاتحة قرميدية */
+  --rail:#9B2D3A;        /* سكة */
+  --rod:#6D0F1D;         /* قضيب */
+  --orange:#A11B2D;      /* لمسات */
+  --field:#7F1426;       /* مجال (العلامات) */
+
+  --emf:#7A1022;         /* عدّاد ε */
+  --cur:#6D0F1D;         /* عدّاد I */
+
+  --ansBg:#ecfeff;
+  --ansBd:#a5f3fc;
+
+  --qBg:#f8fafc;
+  --qBd:#e5e7eb;
+
+  --obsBg:#f0fdf4;
+  --obsBd:#bbf7d0;
+
+  /* تكبير الخط */
+  --fsTitle: 26px;
+  --fsHint: 15px;
+  --fsQ: 17px;
+  --fsBubble: 17px;
+  --fsPill: 14px;
+
+  /* تبويب */
+  --fsTab: 20px;
+  --tabPadY: 16px;
+  --tabPadX: 18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  height:100vh;width:100vw;overflow:hidden;
+  font-family:"Alexandria",sans-serif;background:var(--bg);color:var(--ink);
+}
+
+header{
+  height:82px;
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--line);
+}
+header h1{font-size:var(--fsTitle);font-weight:800}
+
+main{
+  height:calc(100vh - 82px);
+  display:grid;
+  grid-template-columns:40% 60%;
+}
+
+/* ============ LEFT PANEL ============ */
+.left{
+  border-left:1px solid var(--line);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  position:relative;
+}
+
+/* ===== تبويبات فخمة + لون لكل مربع ===== */
+.tabbar{
+  padding:16px 14px 8px 14px;
+  display:flex;
+  gap:12px;
+}
+
+.tabbtn{
+  flex:1;
+  appearance:none;
+  border:1px solid rgba(15,23,42,.12);
+  border-radius:999px;
+  padding: var(--tabPadY) var(--tabPadX);
+  font-weight:900;
+  cursor:pointer;
+
+  font-size: var(--fsTab);
+  letter-spacing:.2px;
+
+  box-shadow: 0 10px 24px rgba(2,6,23,.08);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  color:#fff;
+}
+
+.tabbtn:active{ transform: scale(.99); }
+.tabbtn:hover{ filter: brightness(1.03); box-shadow: 0 14px 30px rgba(2,6,23,.12); }
+
+.tabbtn:nth-child(1){
+  background: var(--navy);
+  border-color: rgba(255,255,255,.22);
+}
+.tabbtn:nth-child(2){
+  background: var(--teal);
+  border-color: rgba(255,255,255,.22);
+}
+
+.tabbtn.active{
+  box-shadow: 0 18px 38px rgba(2,6,23,.18);
+  outline: 3px solid rgba(255,255,255,.28);
+  position:relative;
+}
+.tabbtn.active::after{
+  content:"";
+  position:absolute;
+  left:26px; right:26px;
+  bottom:-7px;
+  height:5px;
+  border-radius:999px;
+  background: rgba(255,255,255,.62);
+}
+
+.tabcontent{
+  padding:14px;
+  display:none;
+  gap:12px;
+  flex-direction:column;
+  overflow:auto;
+  height:100%;
+}
+.tabcontent.active{display:flex}
+.tabcontent::-webkit-scrollbar{width:10px}
+.tabcontent::-webkit-scrollbar-thumb{background:#e6e9ef;border-radius:999px;border:3px solid #fff}
+.tabcontent::-webkit-scrollbar-track{background:#fff}
+
+.hint{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:12px;
+  color:var(--muted);
+  font-weight:800;
+  font-size:var(--fsHint);
+  line-height:1.7;
+}
+
+/* Card = عنوان فقط */
+.q{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:#fff;
+  overflow:hidden;
+}
+
+.qHead{
+  padding:14px 14px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-weight:900;
+  font-size:var(--fsQ);
+  cursor:pointer;
+}
+.qHead:hover{background:var(--soft)}
+
+.tag{
+  min-width:70px;
+  text-align:center;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-weight:900;
+  font-size:13px;
+  background:#fff;
+  flex:0 0 auto;
+}
+
+.titleOnly{
+  color:var(--ink);
+  font-weight:900;
+}
+
+.qBody{display:none}
+
+.final{
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:#fff;
+  font-weight:800;
+  font-size:16px;
+  line-height:1.9;
+}
+.final b{font-weight:900}
+
+/* ===== Overlay Bubble (داخل اللوحة اليسرى فقط) ===== */
+.bubbleOverlay{
+  position:absolute;
+  inset:0;
+  background: rgba(2,6,23,.18);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .16s ease;
+  z-index:50;
+}
+.bubbleOverlay.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.bubble{
+  position:absolute;
+  width:min(620px, calc(100% - 28px));
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:#fff;
+  box-shadow: 0 18px 46px rgba(2,6,23,.18);
+  transform: translateY(10px) scale(.985);
+  opacity:0;
+  transition: transform .16s ease, opacity .16s ease;
+  overflow:hidden;
+  font-family:"Alexandria",sans-serif;
+}
+.bubbleOverlay.show .bubble{
+  transform: translateY(0) scale(1);
+  opacity:1;
+}
+
+.bubbleHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
+  border-bottom:1px solid rgba(15,23,42,.10);
+}
+
+.bubbleTitle{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-weight:900;
+  font-size:15px;
+  color:var(--ink);
+  min-width:0;
+}
+.bubbleTitle span:last-child{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:260px;
+}
+
+.badge{
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(15,23,42,.12);
+  font-weight:900;
+  font-size:14px;
+  background:#fff;
+  color:var(--muted);
+}
+
+.bubbleTabs{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.bubbleTab{
+  appearance:none;
+  border:1px solid rgba(15,23,42,.14);
+  background:#fff;
+  border-radius:999px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-weight:900;
+  font-size:14px;
+  color:var(--muted);
+  transition: transform .12s ease, background .12s ease, color .12s ease;
+}
+.bubbleTab:active{transform:scale(.98)}
+.bubbleTab.active{background:var(--soft);color:var(--ink)}
+.bubbleTab.qst.active{background:var(--qBg);border-color:var(--qBd)}
+.bubbleTab.ans.active{background:var(--ansBg);border-color:var(--ansBd)}
+.bubbleTab.obs.active{background:var(--obsBg);border-color:var(--obsBd)}
+
+.bubbleClose{
+  appearance:none;
+  border:1px solid rgba(15,23,42,.14);
+  background:#fff;
+  border-radius:14px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-weight:900;
+  font-size:15px;
+  color:var(--ink);
+}
+.bubbleClose:active{transform:scale(.98)}
+
+.bubbleBody{
+  padding:14px 16px 16px;
+  font-weight:800;
+  font-size:var(--fsBubble);
+  line-height:2.0;
+  color:var(--ink);
+}
+
+.bubble::after{
+  content:"";
+  position:absolute;
+  top:-7px;
+  right: 34px;
+  width:14px;height:14px;
+  background:inherit;
+  border-left:1px solid rgba(15,23,42,.10);
+  border-top:1px solid rgba(15,23,42,.10);
+  transform: rotate(45deg);
+}
+
+.bubble.qst{background:var(--qBg);border-color:var(--qBd)}
+.bubble.ans{background:var(--ansBg);border-color:var(--ansBd)}
+.bubble.obs{background:var(--obsBg);border-color:var(--obsBd)}
+.bubble.qst .badge{border-color:var(--qBd);color:#0f172a}
+.bubble.ans .badge{border-color:var(--ansBd);color:#0f172a}
+.bubble.obs .badge{border-color:var(--obsBd);color:#0f172a}
+
+/* رموز */
+.sym{
+  display:inline-block;
+  padding:2px 10px;
+  border-radius:999px;
+  border:1px solid rgba(15,23,42,.12);
+  background:rgba(255,255,255,.55);
+  font-weight:900;
+  direction:ltr;
+  unicode-bidi:isolate;
+  margin:0 2px;
+}
+.note{
+  display:block;
+  margin-top:10px;
+  color:var(--muted);
+  font-weight:900;
+}
+
+/* ============ RIGHT PANEL (SIM) ============ */
+.simWrap{padding:14px;height:100%}
+.simCard{
+  height:100%;
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  background:#fff;
+  display:grid;
+  grid-template-rows: 1fr 170px;
+}
+
+.simViewport{position:relative;padding:10px;background:#fff}
+.simFrame{
+  position:absolute;inset:10px;
+  border:6px solid var(--simBorder);
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--simBG);
+}
+
+/* Dock */
+.dock{
+  position:absolute;
+  top:0;bottom:0;left:0;
+  width:250px;
+  background: rgba(255,255,255,.86);
+  border-right:1px solid rgba(15,23,42,.10);
+  z-index:6;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  backdrop-filter: blur(2px);
+}
+
+.m{
+  background:#fff;
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:16px;
+  padding:10px 12px;
+  box-shadow: 0 10px 26px rgba(2,6,23,.08);
+}
+.m .k{color:var(--muted);font-weight:900;font-size:13px;margin-bottom:6px}
+.row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  direction:ltr;
+}
+.num{font-weight:900;font-size:20px;color:var(--ink)}
+.unit{font-weight:900;font-size:13px;color:var(--muted)}
+.m.emf .num{font-size:26px;color:var(--emf)}
+.m.cur .num{font-size:26px;color:var(--cur)}
+.m.emf,.m.cur{border-width:2px}
+
+canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* controls */
+.controls{
+  border-top:1px solid rgba(0,0,0,.25);
+  background: var(--navy);
+  padding:12px 14px;
+  display:grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap:12px;
+  align-items:center;
+}
+
+.ctrlLeft{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{
+  appearance:none;
+  border:2px solid rgba(255,255,255,.45);
+  background:#fff;
+  color:#0f172a;
+  padding:12px 16px;
+  border-radius:12px;
+  font-weight:900;
+  cursor:pointer;
+  line-height:1;
+  box-shadow: 0 4px 0 rgba(0,0,0,.25);
+  font-size:15px;
+}
+.btn:active{transform:translateY(1px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn.start{color: var(--navy)}
+.btn.stop{background:#e7f7ef}
+.btn.fs{
+  background: rgba(255,255,255,.10);
+  color:#fff;
+  border-color: rgba(255,255,255,.45);
+}
+
+/* ===== أوبشن الفول سكرين (Select) ===== */
+.fsOpt{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.28);
+  background: rgba(255,255,255,.08);
+  color:#fff;
+  font-weight:900;
+  font-size:14px;
+}
+.fsOpt label{white-space:nowrap}
+.fsOpt select{
+  appearance:none;
+  border:1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.14);
+  color:#fff;
+  border-radius:999px;
+  padding:8px 12px;
+  font-weight:900;
+  font-size:14px;
+  cursor:pointer;
+  outline:none;
+}
+.fsOpt select option{
+  color:#0f172a;
+}
+
+.chk{display:flex;gap:8px;align-items:center;color:#fff;font-weight:900;user-select:none;font-size:14px}
+.chk input{transform:scale(1.1)}
+.ctrlMid,.ctrlRight{color:#fff;font-weight:900}
+.label{font-size:15px;margin-bottom:10px;text-align:center}
+.sliderRow{display:flex;gap:10px;align-items:center}
+input[type="range"]{width:100%;accent-color: var(--teal);}
+.val{
+  min-width:62px;text-align:center;padding:7px 10px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;color:#fff;font-weight:900;font-size:14px;
+}
+
+/* تحسين وضع ملء الشاشة */
+:fullscreen .simCard{
+  border-radius:0;
+  height:100vh;
+}
+:fullscreen .simViewport{
+  padding:0;
+}
+:fullscreen .simFrame{
+  inset:0;
+  border-width:0;
+  border-radius:0;
+}
+
+@media (max-width: 980px){
+  main{grid-template-columns:1fr}
+  .controls{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>نشاط تفاعلي • توليد القوة الدافعة الكهربائية الحثية</h1>
+</header>
+
+<main>
+
+  <!-- LEFT -->
+  <section class="left" id="leftPanel">
+
+    <!-- Bubble Overlay -->
+    <div class="bubbleOverlay" id="bubbleOverlay" aria-hidden="true">
+      <div class="bubble qst" id="bubble" role="dialog" aria-modal="true">
+        <div class="bubbleHead">
+          <div class="bubbleTitle">
+            <span class="badge" id="bubbleBadge">السؤال</span>
+            <span id="bubbleQTitle">...</span>
+          </div>
+
+          <div class="bubbleTabs" id="bubbleTabs" aria-label="تبويبات الفقاعة"></div>
+
+          <button class="bubbleClose" id="bubbleClose" type="button">✕</button>
+        </div>
+        <div class="bubbleBody" id="bubbleBody"></div>
+      </div>
+    </div>
+
+    <div class="tabbar">
+      <button class="tabbtn active" data-tab="t1" type="button">النشاط الأول</button>
+      <button class="tabbtn" data-tab="t2" type="button">دراسة العوامل</button>
+    </div>
+
+    <!-- Tab 1 -->
+    <div class="tabcontent active" id="t1">
+      <div class="hint">اضغطي على العنوان فقط، سيظهر السؤال داخل فقاعة ثم يمكنك فتح الإجابة من داخلها</div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">تمهيد</span><span class="titleOnly">الشرط الأساسي</span></div>
+        <div class="qBody qst">ما الشرط الأساسي لتوليد قوة دافعة حثية؟</div>
+        <div class="qBody ans">الشرط الأساسي هو حدوث تغيّر في الفيض المغناطيسي خلال الدائرة.</div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">س1</span><span class="titleOnly">تحريك السلك</span></div>
+        <div class="qBody qst">ماذا يحدث عند تحريك السلك داخل المجال المغناطيسي؟</div>
+        <div class="qBody ans">تظهر قوة دافعة حثية <span class="sym">ε</span> وقد يظهر تيار مستحث <span class="sym">I</span>.</div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">س2</span><span class="titleOnly">التوقف عن الحركة</span></div>
+        <div class="qBody qst">ماذا يحدث إذا توقف السلك عن الحركة؟</div>
+        <div class="qBody ans">تقل القوة الدافعة الحثية <span class="sym">ε</span> إلى الصفر ويتوقف التيار المستحث <span class="sym">I</span>.</div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">س3</span><span class="titleOnly">زيادة السرعة</span></div>
+        <div class="qBody qst">ماذا يحدث عند زيادة سرعة حركة السلك؟</div>
+        <div class="qBody ans">تزداد <span class="sym">ε</span> ويزداد <span class="sym">I</span> لأن السرعة <span class="sym">v</span> أكبر.</div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">س4</span><span class="titleOnly">تغير المساحة</span></div>
+        <div class="qBody qst">ماذا يحدث إذا تغيرت مساحة الجزء داخل المجال؟</div>
+        <div class="qBody ans">تتغير المساحة <span class="sym">A</span> داخل المجال، فيتغير الفيض <span class="sym">Φ</span>.</div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">س5</span><span class="titleOnly">نتيجة تغير المساحة</span></div>
+        <div class="qBody qst">ماذا ينتج عن تغير مساحة الملف داخل المجال؟</div>
+        <div class="qBody ans">إذا تغيّرت <span class="sym">A</span> يتغير <span class="sym">Φ</span> وبالتالي تظهر <span class="sym">ε</span> وقد يظهر <span class="sym">I</span>.</div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">س6</span><span class="titleOnly">زيادة شدة المجال</span></div>
+        <div class="qBody qst">ماذا يحدث عند زيادة شدة المجال المغناطيسي؟</div>
+        <div class="qBody ans">يزداد تأثير المجال <span class="sym">B</span> فيزداد تغيّر <span class="sym">Φ</span> وتزداد <span class="sym">ε</span>.</div>
+      </div>
+
+      <div class="final">
+        <b>الاستنتاج</b><br>
+        يمكن توليد القوة الدافعة الحثية عندما يتغير الفيض المغناطيسي<br>
+        وذلك عبر تغيير الحركة أو تغيير المساحة أو تغيير شدة المجال أو تغيير الزاوية
+      </div>
+    </div>
+
+    <!-- Tab 2 -->
+    <div class="tabcontent" id="t2">
+      <div class="hint">في هذا التبويب: افتحي السؤال، ثم (ملاحظة) ثم (الإجابة) من داخل الفقاعة</div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">عامل 1</span><span class="titleOnly">السرعة <span class="sym">v</span></span></div>
+        <div class="qBody qst">إذا زادت السرعة <span class="sym">v</span>، ماذا تتوقع لقيم <span class="sym">ε</span> و <span class="sym">I</span>؟</div>
+        <div class="qBody obs">شغّلي الحركة، ثم غيّري <span class="sym">v</span> وراقبي تغيّر <span class="sym">ε</span> و <span class="sym">I</span>.</div>
+        <div class="qBody ans">
+          بزيادة <span class="sym">v</span> تزداد <span class="sym">ε</span> ويزداد <span class="sym">I</span>.
+          <span class="note">الرموز المرتبطة: <span class="sym">v</span> ، <span class="sym">ε</span> ، <span class="sym">I</span></span>
+        </div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">عامل 2</span><span class="titleOnly">شدة المجال <span class="sym">B</span></span></div>
+        <div class="qBody qst">إذا زادت شدة المجال <span class="sym">B</span>، ماذا تتوقع لقيم <span class="sym">Φ</span> و <span class="sym">ε</span>؟</div>
+        <div class="qBody obs">غيّري <span class="sym">B</span> ثم قارني قيم <span class="sym">Φ</span> و <span class="sym">ε</span> قبل وبعد.</div>
+        <div class="qBody ans">
+          بزيادة <span class="sym">B</span> يزداد <span class="sym">Φ</span>، وتزداد <span class="sym">ε</span> عند وجود تغيّر.
+          <span class="note">الرموز المرتبطة: <span class="sym">B</span> ، <span class="sym">Φ</span> ، <span class="sym">ε</span></span>
+        </div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">عامل 3</span><span class="titleOnly">المساحة <span class="sym">A</span></span></div>
+        <div class="qBody qst">إذا تغيرت المساحة <span class="sym">A</span> داخل المجال، ماذا تتوقع لقيمة <span class="sym">Φ</span> ثم <span class="sym">ε</span>؟</div>
+        <div class="qBody obs">غيّري موضع القضيب وراقبي <span class="sym">A</span> و <span class="sym">Φ</span> ثم لاحظي أثر ذلك على <span class="sym">ε</span>.</div>
+        <div class="qBody ans">
+          تغيّر <span class="sym">A</span> يؤدي إلى تغيّر <span class="sym">Φ</span>، وعند حدوث تغيّر يظهر تأثير على <span class="sym">ε</span>.
+          <span class="note">الرموز المرتبطة: <span class="sym">A</span> ، <span class="sym">Φ</span> ، <span class="sym">ε</span></span>
+        </div>
+      </div>
+
+      <div class="q" data-default="qst">
+        <div class="qHead"><span class="tag">عامل 4</span><span class="titleOnly">الزاوية <span class="sym">θ</span></span></div>
+        <div class="qBody qst">إذا تغيرت الزاوية <span class="sym">θ</span> بين اتجاه المجال ومستوى المساحة، ماذا تتوقع لقيمة <span class="sym">Φ</span>؟</div>
+        <div class="qBody obs">غيّري <span class="sym">θ</span> (تخيّلي تغيير اتجاه السطح بالنسبة للمجال) ثم قارني <span class="sym">Φ</span> قبل وبعد.</div>
+        <div class="qBody ans">
+          تتغير قيمة <span class="sym">Φ</span> بتغير <span class="sym">θ</span> لأن مقدار الفيض يعتمد على اتجاه السطح بالنسبة للمجال.
+          <span class="note">الرموز المرتبطة: <span class="sym">θ</span> ، <span class="sym">Φ</span> ، <span class="sym">B</span> ، <span class="sym">A</span></span>
+        </div>
+      </div>
+
+      <div class="final">
+        <b>خلاصة العوامل</b><br>
+        تتأثر <span class="sym">ε</span> بتغيّر الحركة أو التغيّر الذي يؤدي لتغيّر الفيض<br>
+        يتأثر <span class="sym">Φ</span> بـ <span class="sym">B</span> و <span class="sym">A</span> و <span class="sym">θ</span><br>
+        الرموز الأساسية: <span class="sym">ε</span> <span class="sym">I</span> <span class="sym">Φ</span> <span class="sym">B</span> <span class="sym">A</span> <span class="sym">v</span> <span class="sym">θ</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- RIGHT -->
+  <section class="simWrap">
+    <div class="simCard" id="simCard">
+      <div class="simViewport">
+        <div class="simFrame" id="simFrame">
+
+          <div class="dock" aria-label="عدادات">
+            <div class="m emf">
+              <div class="k">ε القوة الدافعة</div>
+              <div class="row"><div class="num" id="mE">0.000</div><div class="unit">V</div></div>
+            </div>
+            <div class="m cur">
+              <div class="k">I التيار</div>
+              <div class="row"><div class="num" id="mI">0.000</div><div class="unit">A</div></div>
+            </div>
+            <div class="m">
+              <div class="k">v السرعة</div>
+              <div class="row"><div class="num" id="mV">0.00</div><div class="unit">m/s</div></div>
+            </div>
+            <div class="m">
+              <div class="k">A المساحة داخل المجال</div>
+              <div class="row"><div class="num" id="mA">0.000</div><div class="unit">m²</div></div>
+            </div>
+            <div class="m">
+              <div class="k">Φ الفيض</div>
+              <div class="row"><div class="num" id="mPhi">0.000</div><div class="unit">Wb</div></div>
+            </div>
+            <div class="m">
+              <div class="k">B شدة المجال</div>
+              <div class="row"><div class="num" id="mB">0.000</div><div class="unit">T</div></div>
+            </div>
+          </div>
+
+          <canvas id="sim"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrlLeft">
+          <button class="btn start" id="startBtn" type="button">Start</button>
+          <button class="btn stop"  id="stopBtn"  type="button">Stop</button>
+          <button class="btn fs" id="fsBtn" type="button">Full screen</button>
+
+          <!-- ===== أوبشن الفول سكرين ===== -->
+          <div class="fsOpt" aria-label="Fullscreen option">
+            <label for="fsMode">Fullscreen</label>
+            <select id="fsMode">
+              <option value="normal">Normal</option>
+              <option value="full">Fullscreen</option>
+            </select>
+          </div>
+
+          <label class="chk"><input type="checkbox" id="forceChk"> Magnetic force</label>
+        </div>
+
+        <div class="ctrlMid">
+          <div class="label">Velocity</div>
+          <div class="sliderRow">
+            <input id="vSlider" type="range" min="0" max="100" value="45">
+            <div class="val" id="vVal">45</div>
+          </div>
+        </div>
+
+        <div class="ctrlRight">
+          <div class="label">Magnetic Field Strength</div>
+          <div class="sliderRow">
+            <input id="bSlider" type="range" min="0" max="100" value="55">
+            <div class="val" id="bVal">55</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ===== Left Tabs ===== */
+const tabBtns = document.querySelectorAll(".tabbtn");
+const tabs = document.querySelectorAll(".tabcontent");
+tabBtns.forEach(b=>{
+  b.addEventListener("click", ()=>{
+    tabBtns.forEach(x=>x.classList.remove("active"));
+    tabs.forEach(t=>t.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById(b.dataset.tab).classList.add("active");
+    closeBubble();
+  });
+});
+
+/* ===== Bubble Overlay ===== */
+const leftPanel = document.getElementById("leftPanel");
+const overlay = document.getElementById("bubbleOverlay");
+const bubble  = document.getElementById("bubble");
+const bubbleBody = document.getElementById("bubbleBody");
+const bubbleBadge = document.getElementById("bubbleBadge");
+const bubbleQTitle = document.getElementById("bubbleQTitle");
+const bubbleClose = document.getElementById("bubbleClose");
+const bubbleTabs = document.getElementById("bubbleTabs");
+
+let currentCard = null;
+
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+
+function themeFor(kind){
+  if(kind === "ans") return "ans";
+  if(kind === "obs") return "obs";
+  return "qst";
+}
+function labelFor(kind){
+  if(kind === "ans") return "الإجابة";
+  if(kind === "obs") return "الملاحظة";
+  return "السؤال";
+}
+function btnLabelFor(kind){
+  if(kind === "ans") return "الإجابة";
+  if(kind === "obs") return "ملاحظة";
+  return "السؤال";
+}
+
+function setBubbleTheme(kind){
+  bubble.classList.remove("qst","ans","obs");
+  bubble.classList.add(themeFor(kind));
+  bubbleBadge.textContent = labelFor(kind);
+}
+
+function buildBubbleTabs(card, activeKind){
+  bubbleTabs.innerHTML = "";
+  const order = ["qst","obs","ans"];
+  const existing = order.filter(k => card.querySelector(".qBody."+k));
+  existing.forEach(kind=>{
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bubbleTab " + kind + (kind===activeKind ? " active" : "");
+    btn.textContent = btnLabelFor(kind);
+    btn.addEventListener("click", (ev)=>{
+      ev.stopPropagation();
+      showKind(kind);
+    });
+    bubbleTabs.appendChild(btn);
+  });
+}
+
+function showKind(kind){
+  if(!currentCard) return;
+  const head = currentCard.querySelector(".qHead");
+  const title = head?.innerText?.trim() || "";
+  const source = currentCard.querySelector(".qBody."+kind);
+  const html = source ? source.innerHTML : "لا توجد بيانات.";
+  setBubbleTheme(kind);
+  bubbleQTitle.textContent = title;
+  bubbleBody.innerHTML = html;
+  buildBubbleTabs(currentCard, kind);
+}
+
+function openBubble(anchorEl, card, kind){
+  currentCard = card;
+  showKind(kind);
+
+  overlay.classList.add("show");
+  overlay.setAttribute("aria-hidden","false");
+
+  const lp = leftPanel.getBoundingClientRect();
+  const ar = anchorEl.getBoundingClientRect();
+
+  const margin = 14;
+  const arrowRight = 34;
+
+  const bw = bubble.getBoundingClientRect().width;
+  const bh = bubble.getBoundingClientRect().height;
+
+  let left = (ar.right - lp.left) - bw + arrowRight;
+  left = clamp(left, margin, lp.width - bw - margin);
+
+  let top = (ar.bottom - lp.top) + 10;
+
+  const maxTop = lp.height - bh - margin;
+  if(top > maxTop){
+    top = (ar.top - lp.top) - bh - 10;
+    top = clamp(top, margin, maxTop);
+  }
+
+  bubble.style.left = left + "px";
+  bubble.style.top  = clamp(top, margin, maxTop) + "px";
+}
+
+function closeBubble(){
+  overlay.classList.remove("show");
+  overlay.setAttribute("aria-hidden","true");
+  currentCard = null;
+}
+
+bubbleClose.addEventListener("click", closeBubble);
+overlay.addEventListener("click", (e)=>{ if(e.target === overlay) closeBubble(); });
+document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeBubble(); });
+
+document.querySelectorAll(".q").forEach(card=>{
+  const head = card.querySelector(".qHead");
+  const defaultKind = card.getAttribute("data-default") || "qst";
+  if(head){
+    head.addEventListener("click", ()=>{
+      openBubble(head, card, defaultKind);
+    });
+  }
+});
+
+/* ===== Fullscreen ===== */
+const simCard = document.getElementById("simCard");
+const fsBtn = document.getElementById("fsBtn");
+const fsMode = document.getElementById("fsMode");
+
+function isFull(){
+  return !!document.fullscreenElement;
+}
+async function enterFull(){
+  if(isFull()) return;
+  await simCard.requestFullscreen();
+}
+async function exitFull(){
+  if(!isFull()) return;
+  await document.exitFullscreen();
+}
+async function toggleFull(){
+  try{
+    if(!isFull()){
+      await enterFull();
+      fsBtn.textContent = "Exit full";
+      fsMode.value = "full";
+      setTimeout(resize, 50);
+    }else{
+      await exitFull();
+      fsBtn.textContent = "Full screen";
+      fsMode.value = "normal";
+      setTimeout(resize, 50);
+    }
+  }catch(err){
+    // بعض المتصفحات تتطلب تفاعل المستخدم: ونحن على زر/اختيار
+  }
+}
+
+fsBtn.addEventListener("click", toggleFull);
+
+fsMode.addEventListener("change", async ()=>{
+  try{
+    if(fsMode.value === "full"){
+      await enterFull();
+    }else{
+      await exitFull();
+    }
+    setTimeout(resize, 50);
+  }catch(err){
+    fsMode.value = isFull() ? "full" : "normal";
+  }
+});
+
+document.addEventListener("fullscreenchange", ()=>{
+  const full = isFull();
+  fsBtn.textContent = full ? "Exit full" : "Full screen";
+  fsMode.value = full ? "full" : "normal";
+  setTimeout(resize, 50);
+});
+
+/* ===== Simulation (كما هي) ===== */
+const canvas = document.getElementById("sim");
+const ctx = canvas.getContext("2d", { alpha:false });
+
+const startBtn = document.getElementById("startBtn");
+const stopBtn  = document.getElementById("stopBtn");
+const forceChk = document.getElementById("forceChk");
+
+const vSlider = document.getElementById("vSlider");
+const bSlider = document.getElementById("bSlider");
+const vVal = document.getElementById("vVal");
+const bVal = document.getElementById("bVal");
+
+const mV = document.getElementById("mV");
+const mA = document.getElementById("mA");
+const mPhi = document.getElementById("mPhi");
+const mE = document.getElementById("mE");
+const mI = document.getElementById("mI");
+const mB = document.getElementById("mB");
+
+let running = false;
+let last = performance.now();
+
+const L = 0.30;
+const Xmax = 0.60;
+const Bmax = 0.80;
+const Vmax = 1.40;
+const R = 2.5;
+
+const S = {
+  xFrac: 0.78,
+  dir: -1,
+  needle: 0,
+  needleV: 0,
+  v: 0,
+  B: 0,
+  x: 0,
+  A: 0,
+  Phi: 0,
+  emf: 0,
+  I: 0
+};
+
+function lerp(a,b,t){ return a + (b-a)*t; }
+function cssVar(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+function resize(){
+  const r = canvas.getBoundingClientRect();
+  const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  canvas.width  = Math.floor(r.width  * dpr);
+  canvas.height = Math.floor(r.height * dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize", resize);
+resize();
+
+function Vslider(){ return (+vSlider.value)/100; }
+function Bslider(){ return (+bSlider.value)/100; }
+
+function step(now){
+  const dt = Math.min(0.033, (now - last)/1000);
+  last = now;
+
+  vVal.textContent = vSlider.value;
+  bVal.textContent = bSlider.value;
+
+  S.v = Vmax * Vslider();
+  S.B = Bmax * Bslider();
+
+  if(running){
+    const speedFrac = 0.22 * Vslider();
+    S.xFrac += S.dir * speedFrac * dt;
+    if(S.xFrac < 0.10){ S.xFrac = 0.10; S.dir = +1; }
+    if(S.xFrac > 0.90){ S.xFrac = 0.90; S.dir = -1; }
+  }
+
+  S.x = Math.max(0, Math.min(Xmax * S.xFrac, Xmax));
+  S.A = L * S.x;
+  S.Phi = (Math.abs(S.B)) * S.A;
+
+  const vSigned = running ? (S.dir * S.v) : 0;
+  S.emf = S.B * L * vSigned;
+  S.I = S.emf / R;
+
+  const target = Math.max(-1, Math.min(S.I * 2.2, 1));
+  const omega = 10.0, zeta = 0.75;
+  const a = omega*omega*(target - S.needle) - 2*zeta*omega*S.needleV;
+  S.needleV += a * dt;
+  S.needle  += S.needleV * dt;
+  S.needle  = Math.max(-1.2, Math.min(S.needle, 1.2));
+
+  mV.textContent   = (running ? Math.abs(vSigned) : 0).toFixed(2);
+  mA.textContent   = S.A.toFixed(3);
+  mPhi.textContent = S.Phi.toFixed(3);
+  mE.textContent   = S.emf.toFixed(3);
+  mI.textContent   = S.I.toFixed(3);
+  mB.textContent   = Math.abs(S.B).toFixed(3);
+
+  draw();
+  requestAnimationFrame(step);
+}
+
+function draw(){
+  const W = canvas.getBoundingClientRect().width;
+  const H = canvas.getBoundingClientRect().height;
+
+  const simBG = cssVar("--simBG");
+  const railC = cssVar("--rail");
+  const rodC  = cssVar("--rod");
+  const fieldC= cssVar("--field");
+
+  ctx.fillStyle = simBG;
+  ctx.fillRect(0,0,W,H);
+
+  const dockW = 250;
+  const padL = dockW + 10;
+  const railLeft   = padL + 26;
+  const railRight  = W - 220;
+  const railTop    = 82;
+  const railBottom = H - 88;
+
+  ctx.lineCap = "round";
+  ctx.strokeStyle = railC;
+  ctx.lineWidth = 18;
+  ctx.beginPath();
+  ctx.moveTo(railLeft, railTop);
+  ctx.lineTo(railRight, railTop);
+  ctx.moveTo(railLeft, railBottom);
+  ctx.lineTo(railRight, railBottom);
+  ctx.stroke();
+
+  /* عمود يسار (خفيف) */
+  ctx.fillStyle = "rgba(0,0,0,.10)";
+  ctx.fillRect(railLeft-22, railTop-36, 14, (railBottom-railTop)+72);
+  ctx.fillStyle = "rgba(0,0,0,.16)";
+  ctx.fillRect(railLeft-8, railTop-36, 6, (railBottom-railTop)+72);
+
+  /* مجال: Xs */
+  const alpha = 0.18 + 0.70*Bslider();
+  ctx.strokeStyle = `rgba(127,20,38,${alpha})`; /* قريب من الغزانبي */
+  ctx.lineWidth = 2;
+
+  const cols = 8, rows = 5;
+  for(let i=0;i<cols;i++){
+    for(let j=0;j<rows;j++){
+      const x = lerp(railLeft+30, railRight-30, (i+0.25)/cols);
+      const y = lerp(railTop+15,  railBottom-15,(j+0.35)/rows);
+      drawCross(x,y,9);
+    }
+  }
+
+  /* القضيب */
+  const rodX = lerp(railLeft+40, railRight-40, S.xFrac);
+  ctx.strokeStyle = rodC;
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.moveTo(rodX, railTop-6);
+  ctx.lineTo(rodX, railBottom+6);
+  ctx.stroke();
+
+  /* أسلاك + ميتر */
+  const meterX = railRight + 64;
+  const meterY = railTop + 18;
+  const meterW = 160;
+  const meterH = 160;
+
+  ctx.strokeStyle = "#111827";
+  ctx.lineWidth = 3;
+
+  ctx.beginPath();
+  ctx.moveTo(rodX, railTop);
+  ctx.lineTo(railRight+12, railTop);
+  ctx.lineTo(railRight+12, meterY+66);
+  ctx.lineTo(meterX, meterY+66);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(rodX, railBottom);
+  ctx.lineTo(railRight+12, railBottom);
+  ctx.lineTo(railRight+12, meterY+110);
+  ctx.lineTo(meterX, meterY+110);
+  ctx.stroke();
+
+  const coilX = railRight + 40;
+  const coilY = meterY + 128;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(coilX, coilY, 22, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(coilX, coilY, 12, 0.35*Math.PI, 1.65*Math.PI);
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.fillRect(meterX, meterY, meterW, meterH);
+  ctx.strokeStyle = cssVar("--simBorder");
+  ctx.lineWidth = 7;
+  ctx.strokeRect(meterX, meterY, meterW, meterH);
+
+  const cx = meterX + meterW/2;
+  const cy = meterY + meterH/2 + 16;
+
+  ctx.strokeStyle = "rgba(15,23,42,.55)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx-62, cy+52);
+  ctx.lineTo(cx+62, cy+52);
+  ctx.stroke();
+
+  const ang = lerp(-0.95, 0.95, (S.needle+1)/2);
+  ctx.strokeStyle = cssVar("--simBorder");
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy+48);
+  ctx.lineTo(cx + Math.sin(ang)*70, cy - Math.cos(ang)*76);
+  ctx.stroke();
+
+  /* سهم القوة المغناطيسية */
+  if(forceChk.checked && running && Math.abs(S.I) > 0.0005){
+    const dir = -Math.sign(S.dir);
+    const ay  = railBottom + 44;
+    const ax2 = rodX + dir*90;
+
+    ctx.strokeStyle = "rgba(15,23,42,.92)";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(rodX, ay);
+    ctx.lineTo(ax2, ay);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(ax2, ay);
+    ctx.lineTo(ax2 - dir*12, ay - 8);
+    ctx.lineTo(ax2 - dir*12, ay + 8);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(15,23,42,.92)";
+    ctx.fill();
+  }
+
+  function drawCross(x,y,s){
+    ctx.strokeStyle = `rgba(127,20,38,${alpha})`;
+    ctx.beginPath();
+    ctx.moveTo(x-s, y-s);
+    ctx.lineTo(x+s, y+s);
+    ctx.moveTo(x-s, y+s);
+    ctx.lineTo(x+s, y-s);
+    ctx.stroke();
+  }
+}
+
+startBtn.addEventListener("click", ()=> { running = true; });
+stopBtn .addEventListener("click", ()=> { running = false; });
+
+requestAnimationFrame(step);
+</script>
+
+</body>
+</html>

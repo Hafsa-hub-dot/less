@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحث الكهرومغناطيسي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#eef2f7,#d9e2ec);
+    font-family:'Alexandria', sans-serif;
+}
+
+.container{
+    width:90%;
+    height:90%;
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    gap:40px;
+}
+
+.center-box{
+    background:#ffffff;
+    padding:60px 80px;
+    border-radius:50px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.12);
+    font-size:42px;
+    font-weight:800;
+    line-height:1.6;
+}
+
+.bubbles{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    justify-items:center;
+}
+
+.bubble{
+    padding:30px 50px;
+    border-radius:60px;
+    font-size:30px;
+    font-weight:600;
+    text-align:center;
+    cursor:pointer;
+    transition:0.4s;
+    color:white;
+    min-width:350px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.bubble:hover{
+    transform:scale(1.08);
+}
+
+/* ألوان مختلفة */
+.b1{ background:#1f77b4; }
+.b2{ background:#2ca02c; }
+.b3{ background:#ff7f0e; }
+.b4{ background:#9467bd; }
+
+.info-box{
+    padding:35px 60px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    font-size:28px;
+    font-weight:500;
+    text-align:center;
+    display:none;
+    max-width:70%;
+    margin:auto;
+    color:white;
+    transition:0.4s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="center-box">
+ما هي العوامل التي تعتمد عليها<br>
+القوة الدافعة الكهربائية الحثية الحركية؟
+</div>
+
+<div class="bubbles">
+
+<div class="bubble b1" onclick="showInfo(1,this)">
+التغير في مساحة الملف
+</div>
+
+<div class="bubble b2" onclick="showInfo(2,this)">
+التغير في شدة المجال المغناطيسي
+</div>
+
+<div class="bubble b3" onclick="showInfo(3,this)">
+التغير في سرعة حركة الموصل
+</div>
+
+<div class="bubble b4" onclick="showInfo(4,this)">
+الزاوية بين المجال وسطح الملف
+</div>
+
+</div>
+
+<div class="info-box" id="infoBox"></div>
+
+</div>
+
+<script>
+function showInfo(num,element){
+    const box=document.getElementById("infoBox");
+    let text="";
+
+    if(num===1){
+        text="كلما زادت مساحة الجزء المقطوع من خطوط المجال، زادت القوة الدافعة الحثية.";
+    }
+    if(num===2){
+        text="زيادة شدة المجال المغناطيسي تؤدي إلى زيادة مقدار القوة الدافعة الحثية.";
+    }
+    if(num===3){
+        text="كلما زادت سرعة حركة الموصل داخل المجال، زاد معدل قطع خطوط المجال.";
+    }
+    if(num===4){
+        text="تعتمد القوة الحثية على الزاوية بين المجال وسطح الملف لأنها تؤثر في الفيض المغناطيسي.";
+    }
+
+    box.innerHTML=text;
+    box.style.background=getComputedStyle(element).backgroundColor;
+    box.style.display="block";
+}
+</script>
+
+</body>
+</html>

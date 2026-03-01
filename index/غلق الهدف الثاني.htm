@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفيض المغناطيسي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Alexandria', sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+    overflow:hidden;
+}
+
+.container{
+    width:900px;
+    padding:60px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(25px);
+    box-shadow:0 40px 100px rgba(0,0,0,0.6);
+    color:white;
+    text-align:center;
+    position:relative;
+    transition:0.6s;
+}
+
+.tag{
+    position:absolute;
+    top:-22px;
+    right:40px;
+    background:#facc15;
+    color:black;
+    padding:12px 30px;
+    font-weight:800;
+    border-radius:10px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+.question{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:40px;
+    line-height:1.8;
+}
+
+.options{
+    text-align:right;
+}
+
+.option{
+    margin:15px 0;
+    padding:18px 25px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    cursor:pointer;
+    font-size:20px;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.option:hover{
+    background:rgba(255,255,255,0.15);
+    transform:translateY(-3px);
+}
+
+.feedback{
+    margin-top:25px;
+    font-size:22px;
+    font-weight:700;
+    min-height:40px;
+}
+
+.correct{ color:#22c55e; }
+.wrong{ color:#ef4444; }
+
+button{
+    margin-top:35px;
+    padding:14px 40px;
+    border-radius:12px;
+    border:none;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(90deg,#3b82f6,#2563eb);
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(0.95);
+    position:absolute;
+}
+
+.progress{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:15px;
+    color:#cbd5e1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="tag">غلق الهدف الثاني – فردي</div>
+
+<div id="q1">
+
+<div class="question">
+لماذا يتغير الفيض المغناطيسي مع حركة السلك؟
+</div>
+
+<div class="options">
+<div class="option" onclick="check1(true)">لأن مساحة السطح تتغير</div>
+<div class="option" onclick="check1(false)">لأن كتلة السلك تتغير</div>
+<div class="option" onclick="check1(false)">لأن لون السلك يتغير</div>
+</div>
+
+<div id="feedback1" class="feedback"></div>
+
+<button onclick="nextQuestion()">التالي</button>
+
+</div>
+
+<div id="q2" class="hidden">
+
+<div class="question">
+ماذا يحدث لقيمة الفيض المغناطيسي إذا زادت مساحة السطح؟
+</div>
+
+<div class="options">
+<div class="option" onclick="check2(true)">تزداد قيمة الفيض المغناطيسي</div>
+<div class="option" onclick="check2(false)">تقل قيمة الفيض المغناطيسي</div>
+<div class="option" onclick="check2(false)">تبقى ثابتة</div>
+</div>
+
+<div id="feedback2" class="feedback"></div>
+
+<button onclick="restart()">إعادة النشاط</button>
+
+</div>
+
+<div class="progress" id="progress">السؤال 1 من 2</div>
+
+</div>
+
+<script>
+
+function check1(correct){
+    let fb=document.getElementById("feedback1");
+    if(correct){
+        fb.innerHTML="✔ إجابة صحيحة";
+        fb.className="feedback correct";
+    } else{
+        fb.innerHTML="✖ غير صحيح";
+        fb.className="feedback wrong";
+    }
+}
+
+function check2(correct){
+    let fb=document.getElementById("feedback2");
+    if(correct){
+        fb.innerHTML="✔ إجابة صحيحة";
+        fb.className="feedback correct";
+    } else{
+        fb.innerHTML="✖ غير صحيح";
+        fb.className="feedback wrong";
+    }
+}
+
+function nextQuestion(){
+    document.getElementById("q1").classList.add("hidden");
+    document.getElementById("q2").classList.remove("hidden");
+    document.getElementById("progress").innerHTML="السؤال 2 من 2";
+}
+
+function restart(){
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>

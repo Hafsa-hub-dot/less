@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تهيئة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#0B3C5D;
+  --teal:#1CA7A6;
+}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Alexandria",sans-serif;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  background:#fff;
+}
+
+/* الصورة */
+.left{ flex:1.2; overflow:hidden; }
+.left img{ width:100%; height:100%; object-fit:cover; }
+
+/* اليمين */
+.right{
+  flex:0.8;
+  position:relative;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at top right, rgba(28,167,166,.16), transparent 60%),
+    #ffffff;
+}
+
+/* ربط */
+.bridge{
+  font-size:30px;
+  font-weight:900;
+  color:var(--navy);
+  text-align:center;
+  line-height:1.75;
+  opacity:0;
+  transform:translateY(16px);
+  animation:bridgeIn .7s ease forwards;
+  max-width: 520px;
+}
+
+@keyframes bridgeIn{
+  to{ opacity:1; transform:translateY(0); }
+}
+
+/* إبراز */
+.hl{
+  padding: 2px 10px;
+  border-radius: 14px;
+  background: rgba(28,167,166,.14);
+  border: 1px solid rgba(28,167,166,.22);
+  color: var(--navy);
+  display:inline-block;
+}
+
+/* عنوان */
+.title{
+  display:none;
+  margin-top:26px;
+  font-size:40px;
+  font-weight:900;
+  color:var(--navy);
+  text-align:center;
+}
+
+/* السؤال */
+.question{
+  margin-top:20px;
+  font-size:30px;
+  font-weight:900;
+  color:var(--navy);
+  text-align:center;
+  line-height:1.85;
+  min-height:140px;
+}
+
+/* عداد */
+.timer{
+  margin-top:26px;
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--teal));
+  display:none;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:30px;
+  font-weight:900;
+  box-shadow:0 15px 30px rgba(11,60,93,.20);
+}
+
+/* علامات ؟ */
+.marks{
+  position:absolute;
+  bottom:30px;
+  left:30px;
+  display:flex;
+  gap:10px;
+}
+.mark{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--navy),var(--teal));
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:900;
+  animation:float 2s ease-in-out infinite;
+}
+.mark:nth-child(2){animation-delay:.2s}
+.mark:nth-child(3){animation-delay:.4s}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+@media(max-width:900px){
+  body{flex-direction:column}
+  .left{height:50vh}
+}
+</style>
+</head>
+
+<body>
+
+<div class="left">
+  <img src="1.png" alt="">
+</div>
+
+<div class="right">
+  <!-- ربط قوي -->
+  <div class="bridge" id="bridge">
+    كل يوم نشحن جوالاتنا…<br>
+    لكن السؤال الحقيقي:<br>
+    من أين تأتي <span class="hl">قوة الدفع الكهربائي</span> داخل الشاحن؟
+  </div>
+
+  <div class="title" id="title">من يدفع الإلكترونات؟</div>
+
+  <div class="question" id="q"></div>
+  <div class="timer" id="timer">4</div>
+
+  <div class="marks">
+    <div class="mark">؟</div>
+    <div class="mark">؟</div>
+    <div class="mark">؟</div>
+  </div>
+</div>
+
+<script>
+const questions = [
+"كيف يمكن لجهاز صغير أن «يدفع» الإلكترونات داخل السلك دون أن نرى بطارية كبيرة؟",
+"هل التيار يحتاج دائمًا إلى بطارية؟ أم يمكن صنع مصدر دفع كهربائي بطريقة أخرى؟"
+];
+
+let index = 0;
+let charIndex = 0;
+
+const bridge = document.getElementById("bridge");
+const title  = document.getElementById("title");
+const qEl    = document.getElementById("q");
+const timerEl= document.getElementById("timer");
+
+function typeWriter(done){
+  if(charIndex < questions[index].length){
+    qEl.textContent += questions[index].charAt(charIndex);
+    charIndex++;
+    setTimeout(()=>typeWriter(done), 35);
+  } else {
+    done();
+  }
+}
+
+function startCountdown(){
+  let countdown = 4;
+  timerEl.textContent = countdown;
+
+  const t = setInterval(()=>{
+    countdown--;
+    timerEl.textContent = countdown;
+    if(countdown <= 0){
+      clearInterval(t);
+      setTimeout(nextQuestion, 10000); // ثبات 10 ثواني بعد العداد
+    }
+  }, 1000);
+}
+
+function startQuestion(){
+  qEl.textContent = "";
+  charIndex = 0;
+  timerEl.style.display = "flex";
+  typeWriter(startCountdown);
+}
+
+function nextQuestion(){
+  index++;
+  if(index < questions.length){
+    startQuestion();
+  } else {
+    timerEl.style.display = "none";
+  }
+}
+
+/* عرض الربط 4 ثواني ثم بدء الأسئلة */
+setTimeout(()=>{
+  bridge.style.display = "none";
+  title.style.display = "block";
+  startQuestion();
+}, 4000);
+</script>
+
+</body>
+</html>

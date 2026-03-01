@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>اختبار تفاعلي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Tajawal:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#cfefff;
+    --card:#ffffff;
+    --ink:#0b1a2b;
+    --navy:#0c2f57;
+    --accent:#ff7a3d;
+    --good:#0e9f6e;
+    --bad:#dc2626;
+    --line:rgba(12,47,87,.12);
+    --shadow:0 18px 55px rgba(3,24,48,.16);
+    --r:26px;
+
+    /* Responsive typography */
+    --t1: clamp(22px, 3.2vw, 36px); /* titles */
+    --t2: clamp(18px, 2.6vw, 28px); /* question */
+    --t3: clamp(15px, 2.2vw, 21px); /* options */
+    --t4: clamp(13px, 2vw, 17px);   /* table */
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    font-family:"Alexandria","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    background: radial-gradient(1100px 650px at 20% 0%, #fff 0%, var(--bg) 62%, #bfe6ff 100%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: clamp(10px, 2.4vw, 18px);
+  }
+
+  .app{
+    width: min(920px, 100%);
+  }
+
+  /* Card uses viewport height but remains safe on mobiles */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+
+    /* Fit 100% screen nicely */
+    max-height: calc(100dvh - 24px);
+    min-height: min(720px, calc(100dvh - 24px));
+  }
+
+  .top{
+    padding: clamp(12px, 2vw, 16px) clamp(12px, 2vw, 18px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background: linear-gradient(180deg, rgba(255,122,61,.14), rgba(255,122,61,.02));
+    border-bottom:1px solid var(--line);
+    flex: 0 0 auto;
+  }
+
+  .badge{
+    font-weight:950;
+    color:var(--navy);
+    font-size: clamp(14px, 2vw, 18px);
+    letter-spacing:.2px;
+  }
+
+  /* Timer */
+  .timerWrap{ display:flex; align-items:center; gap:10px; }
+  .timerLabel{
+    padding:10px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:#fff;
+    font-weight:950;
+    color:var(--navy);
+    font-size: clamp(12px, 1.7vw, 14px);
+    white-space:nowrap;
+  }
+
+  .ring{
+    --p:100;
+    --ringSize: clamp(46px, 6vw, 56px);
+    width:var(--ringSize);
+    height:var(--ringSize);
+    border-radius:999px;
+    background: conic-gradient(var(--accent) calc(var(--p)*1%), rgba(12,47,87,.10) 0);
+    display:grid;
+    place-items:center;
+    box-shadow: 0 12px 26px rgba(12,47,87,.16);
+    border:1px solid rgba(12,47,87,.10);
+  }
+  .ring .inner{
+    width: calc(var(--ringSize) - 12px);
+    height: calc(var(--ringSize) - 12px);
+    background:#fff;
+    border-radius:999px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(12,47,87,.10);
+  }
+  .sec{
+    font-weight:1000;
+    color:var(--navy);
+    font-size: clamp(14px, 2vw, 16px);
+    line-height:1;
+    text-align:center;
+  }
+  .sec small{
+    display:block;
+    margin-top:2px;
+    font-size:10px;
+    font-weight:950;
+    color:rgba(12,47,87,.55);
+    letter-spacing:.3px;
+    text-transform:uppercase;
+  }
+
+  /* Content fills remaining height */
+  .content{
+    padding: clamp(14px, 2.2vw, 22px) clamp(12px, 2vw, 18px);
+    flex: 1 1 auto;
+    overflow: hidden; /* ensure no internal scroll on report */
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  /* bottom nav fixed */
+  .bottom{
+    padding: clamp(12px, 2vw, 16px) clamp(12px, 2vw, 18px);
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    border-top:1px solid var(--line);
+    background: rgba(12,47,87,.03);
+    flex: 0 0 auto;
+  }
+
+  .btn{
+    border:none;
+    border-radius:999px;
+    padding: 12px 16px;
+    font-weight:1000;
+    cursor:pointer;
+    font-size: clamp(13px, 1.8vw, 16px);
+  }
+  .btn.next{ background:var(--navy); color:#fff; }
+  .btn.back{ background:#fff; color:var(--navy); border:1px solid var(--line); }
+  .btn.ghost{ background:transparent; color:var(--navy); border:1px dashed rgba(12,47,87,.30); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+  /* Name screen */
+  .title{
+    margin:0;
+    font-weight:1000;
+    font-size: var(--t1);
+    line-height:1.3;
+    color:var(--navy);
+  }
+  .text{
+    width:100%;
+    padding: 16px 14px;
+    border-radius:18px;
+    border:1px solid var(--line);
+    font-weight:950;
+    font-size: clamp(16px, 2.2vw, 20px);
+    outline:none;
+  }
+  .text:focus{
+    border-color: rgba(255,122,61,.55);
+    box-shadow:0 0 0 7px rgba(255,122,61,.12);
+  }
+  .error{
+    display:none;
+    padding:12px 14px;
+    border-radius:18px;
+    border:1px solid rgba(220,38,38,.22);
+    background: rgba(220,38,38,.06);
+    color: var(--bad);
+    font-weight:1000;
+    font-size: 15px;
+  }
+
+  /* Questions */
+  .qtext{
+    margin:0;
+    font-weight:1000;
+    font-size: var(--t2);
+    line-height:1.6;
+    color:var(--navy);
+  }
+  .opts{ display:grid; gap:12px; }
+  .opt{
+    border:1px solid rgba(12,47,87,.14);
+    border-radius:20px;
+    padding: 12px 12px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+    user-select:none;
+    transition:.15s ease;
+    background:#fff;
+  }
+  .opt:hover{
+    border-color: rgba(255,122,61,.38);
+    background: rgba(255,122,61,.06);
+  }
+  .opt input{ transform:scale(1.2) }
+  .opt span{
+    font-weight:950;
+    color:var(--navy);
+    line-height:1.6;
+    font-size: var(--t3);
+  }
+
+  /* Report: fit 100% */
+  .reportWrap{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    height:100%;
+    min-height:0;
+  }
+
+  .reportHead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+  }
+  .reportMini{
+    font-weight:1000;
+    color: rgba(12,47,87,.60);
+    font-size: clamp(12px, 1.8vw, 16px);
+    margin-top:4px;
+  }
+  .reportTitleBig{
+    font-weight:1000;
+    font-size: var(--t1);
+    color: var(--navy);
+    line-height:1.2;
+    margin:0 0 6px 0;
+  }
+  .studentLine{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .studentLabel{
+    font-weight:1000;
+    font-size: clamp(14px, 2vw, 18px);
+    color: rgba(12,47,87,.70);
+  }
+  .studentName{
+    font-weight:1000;
+    font-size: clamp(16px, 2.4vw, 24px);
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--navy), var(--accent));
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 12px 26px rgba(12,47,87,.16);
+    letter-spacing: .2px;
+  }
+  .reportMeta{
+    margin-top:8px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .metaItem{
+    font-weight:950;
+    font-size: clamp(12px, 1.8vw, 15px);
+    color: rgba(12,47,87,.75);
+    background: rgba(12,47,87,.05);
+    border: 1px solid rgba(12,47,87,.10);
+    padding: 9px 12px;
+    border-radius: 999px;
+  }
+
+  .scoreHero{
+    padding: 12px 14px;
+    border-radius: 22px;
+    border: 1px solid rgba(14,159,110,.25);
+    background: linear-gradient(180deg, rgba(14,159,110,.10), rgba(14,159,110,.03));
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .scoreNum{
+    font-weight:1000;
+    font-size: clamp(40px, 6vw, 56px);
+    color: var(--good);
+    line-height:1;
+  }
+  .scoreInfo{ text-align:left; direction:ltr; }
+  .scoreText{
+    font-weight:1000;
+    color: var(--navy);
+    font-size: clamp(14px, 2vw, 18px);
+  }
+  .scoreSub{
+    font-weight:1000;
+    color: rgba(12,47,87,.75);
+    font-size: clamp(13px, 2vw, 18px);
+    margin-top: 4px;
+  }
+
+  /* Table container: fit 100% and only horizontal scroll on small screens */
+  .tableBox{
+    flex: 1 1 auto;
+    min-height:0;
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .tableScroll{
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    min-width: 640px; /* forces horizontal scroll on mobile */
+  }
+
+  th, td{
+    padding:10px 10px;
+    border-bottom:1px solid var(--line);
+    font-weight:950;
+    font-size: var(--t4);
+    line-height:1.6;
+    vertical-align:top;
+    background:#fff;
+  }
+  th{
+    background: rgba(12,47,87,.06);
+    color:var(--navy);
+    font-weight:1000;
+    text-align:right;
+  }
+  tr:last-child td{ border-bottom:none; }
+
+  .tag{
+    display:inline-flex;
+    padding:6px 11px;
+    border-radius:999px;
+    font-weight:1000;
+    font-size: clamp(12px, 1.8vw, 14px);
+    border:1px solid;
+    white-space:nowrap;
+  }
+  .ok{ color:var(--good); background: rgba(14,159,110,.08); border-color: rgba(14,159,110,.30); }
+  .no{ color:var(--bad);  background: rgba(220,38,38,.08); border-color: rgba(220,38,38,.28); }
+
+  /* Mobile tweaks */
+  @media (max-width: 520px){
+    .timerLabel{ display:none; } /* keep ring only */
+    .btn{ padding: 12px 14px; }
+    .card{ border-radius: 22px; }
+  }
+
+  @media print{
+    .top, .bottom, #actionsRow { display:none !important; }
+    body{ background:#fff !important; }
+    .card{ box-shadow:none !important; max-height:none !important; }
+    .tableBox{ border:none !important; }
+    table{ min-width: auto !important; }
+  }
+</style>
+</head>
+
+<body>
+<div class="app">
+  <div class="card">
+    <div class="top">
+      <div class="badge" id="badge">Start</div>
+
+      <div class="timerWrap" id="timerWrap" style="visibility:hidden">
+        <div class="timerLabel">وقت السؤال</div>
+        <div class="ring" id="ring" style="--p:100">
+          <div class="inner">
+            <div class="sec" id="sec"><span id="secNum">15</span><small>SEC</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content" id="screen"></div>
+
+    <div class="bottom" id="nav">
+      <button class="btn back" id="backBtn">رجوع</button>
+      <button class="btn next" id="nextBtn">التالي</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PER_Q_SECONDS = 15;
+
+  const Q = [
+    {
+      text: "ماذا يحدث عند توقف المغناطيس عن الحركة داخل الملف؟",
+      options: [
+        "يتحرك مؤشر الجلفانومتر نحو اليمين",
+        "يتحرك مؤشر الجلفانومتر نحو اليسار",
+        "يتوقف مرور التيار",
+        "تزداد شدة التيار"
+      ],
+      correct: "يتوقف مرور التيار"
+    },
+    {
+      text: "هل يتغير اتجاه التيار الحثي عند تغير اتجاه حركة المغناطيس؟",
+      options: ["صح","خطأ"],
+      correct: "صح"
+    },
+    {
+      text: "ما وحدة قياس الفيض المغناطيسي؟",
+      options: ["فولت","تسلا","ويبر","أمبير"],
+      correct: "ويبر"
+    },
+    {
+      text: "متى تزداد كمية التيار المتدفق في الملف؟",
+      options: [
+        "عند زيادة سرعة حركة المغناطيس",
+        "عند تقليل عدد لفات الملف",
+        "عند تقليل مساحة مقطع الملف"
+      ],
+      correct: "عند زيادة سرعة حركة المغناطيس"
+    },
+    {
+      text: "هل يشير الإبهام في قاعدة اليد اليمنى إلى اتجاه التيار الحثي؟",
+      options: ["صح","خطأ"],
+      correct: "خطأ"
+    }
+  ];
+
+  const screen = document.getElementById("screen");
+  const badge = document.getElementById("badge");
+  const backBtn = document.getElementById("backBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const nav = document.getElementById("nav");
+
+  const timerWrap = document.getElementById("timerWrap");
+  const ring = document.getElementById("ring");
+  const secNum = document.getElementById("secNum");
+
+  let i = 0;
+  const answers = Array(Q.length).fill(null);
+  let studentName = "";
+
+  let tLeft = PER_Q_SECONDS;
+  let timerId = null;
+
+  function esc(s){
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function stopQTimer(){
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+  }
+
+  function setRing(secondsLeft){
+    const p = Math.max(0, Math.min(100, (secondsLeft / PER_Q_SECONDS) * 100));
+    ring.style.setProperty("--p", p.toFixed(2));
+    secNum.textContent = String(secondsLeft);
+  }
+
+  function startQTimer(){
+    stopQTimer();
+    tLeft = PER_Q_SECONDS;
+    setRing(tLeft);
+
+    timerId = setInterval(()=>{
+      tLeft--;
+      setRing(tLeft);
+      if (tLeft <= 0){
+        stopQTimer();
+        autoAdvance();
+      }
+    }, 1000);
+  }
+
+  function autoAdvance(){
+    if (i < Q.length - 1){
+      i++;
+      renderQuestion();
+    } else {
+      renderReport();
+    }
+  }
+
+  function renderName(){
+    badge.textContent = "Start";
+    timerWrap.style.visibility = "hidden";
+    nav.style.display = "flex";
+
+    backBtn.disabled = true;
+    nextBtn.textContent = "ابدأ";
+    nextBtn.disabled = false;
+
+    screen.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <h2 class="title">اكتب اسمك ثم ابدئي</h2>
+        <input class="text" id="nm" placeholder="اسم الطالبة" />
+        <div class="error" id="err">اكتبي اسمك</div>
+      </div>
+    `;
+
+    nextBtn.onclick = ()=>{
+      const nm = (document.getElementById("nm").value || "").trim();
+      const err = document.getElementById("err");
+      if(!nm){
+        err.style.display = "block";
+        return;
+      }
+      studentName = nm;
+      i = 0;
+      answers.fill(null);
+      renderQuestion();
+    };
+
+    backBtn.onclick = ()=>{};
+  }
+
+  function canGoNext(){ return answers[i] !== null; }
+
+  function renderQuestion(){
+    timerWrap.style.visibility = "visible";
+    badge.textContent = `Question ${i+1}/${Q.length}`;
+
+    const q = Q[i];
+    screen.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0;">
+        <h2 class="qtext">${esc(q.text)}</h2>
+        <div class="opts">
+          ${q.options.map(op=>`
+            <label class="opt">
+              <input type="radio" name="q${i}" value="${esc(op)}" ${answers[i]===op ? "checked":""}/>
+              <span>${esc(op)}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    startQTimer();
+
+    screen.querySelectorAll(`input[name="q${i}"]`).forEach(r=>{
+      r.addEventListener("change", (e)=>{
+        answers[i] = e.target.value;
+        nextBtn.disabled = !canGoNext();
+      });
+    });
+
+    backBtn.disabled = (i===0);
+    nextBtn.textContent = (i===Q.length-1) ? "إنهاء" : "التالي";
+    nextBtn.disabled = !canGoNext();
+
+    backBtn.onclick = ()=>{
+      if(i>0){
+        i--;
+        renderQuestion();
+      }
+    };
+
+    nextBtn.onclick = ()=>{
+      if(!canGoNext()) return;
+      stopQTimer();
+      if(i < Q.length - 1){
+        i++;
+        renderQuestion();
+      } else {
+        renderReport();
+      }
+    };
+  }
+
+  function renderReport(){
+    stopQTimer();
+    timerWrap.style.visibility = "hidden";
+    nav.style.display = "none";
+    badge.textContent = "Report";
+
+    const stamp = new Date().toLocaleString("ar-EG",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+
+    let score = 0;
+    const rows = Q.map((q,idx)=>{
+      const user = answers[idx];
+      const ok = (user !== null && user === q.correct);
+      if(ok) score++;
+      return {n: idx+1, user: user ?? "لم تجب", ok, correct: q.correct};
+    });
+    const percent = Math.round((score/Q.length)*100);
+
+    screen.innerHTML = `
+      <div class="reportWrap">
+        <div class="reportHead">
+          <div class="reportMini">Report</div>
+          <div class="reportMain">
+            <div class="reportTitleBig">التقرير النهائي</div>
+
+            <div class="studentLine">
+              <span class="studentLabel">الطالبة</span>
+              <span class="studentName">${esc(studentName)}</span>
+            </div>
+
+            <div class="reportMeta">
+              <span class="metaItem">التاريخ: ${stamp}</span>
+              <span class="metaItem">رجاءً صوّري الشاشة وأرسليها للمعلمة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scoreHero">
+          <div class="scoreNum">${score}</div>
+          <div class="scoreInfo">
+            <div class="scoreText">الدرجة</div>
+            <div class="scoreSub">${score}/${Q.length} • ${percent}%</div>
+          </div>
+        </div>
+
+        <div class="tableBox">
+          <div class="tableScroll">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:80px">س</th>
+                  <th>إجابتك</th>
+                  <th style="width:120px">صح/خطأ</th>
+                  <th>الصحيح</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r=>`
+                  <tr>
+                    <td><b>${r.n}</b></td>
+                    <td>${esc(r.user)}</td>
+                    <td>${r.ok ? `<span class="tag ok">صح</span>` : `<span class="tag no">خطأ</span>`}</td>
+                    <td>${esc(r.correct)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="actionsRow" style="display:flex; gap:10px; justify-content:flex-start">
+          <button class="btn ghost" id="printBtn">طباعة أو PDF</button>
+          <button class="btn back" id="retryBtn">إعادة</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("printBtn").onclick = ()=> window.print();
+    document.getElementById("retryBtn").onclick = ()=>{
+      if(!confirm("إعادة المحاولة؟")) return;
+      i = 0;
+      answers.fill(null);
+      renderName();
+    };
+  }
+
+  renderName();
+</script>
+</body>
+</html>

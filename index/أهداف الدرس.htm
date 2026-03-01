@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أهداف الدرس</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#5b2a86;
+  --accent:#c89f3d;
+  --bg:#f4f4f4;
+  --card:#ffffff;
+  --text:#222;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Alexandria', sans-serif;
+}
+
+body{
+  height:100vh;
+  width:100vw;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  width:85%;
+  max-width:1000px;
+  text-align:center;
+}
+
+h1{
+  font-size:36px;
+  color:var(--primary);
+  margin-bottom:50px;
+  font-weight:800;
+}
+
+.goal-card{
+  background:var(--card);
+  border-radius:18px;
+  padding:25px;
+  margin:20px 0;
+  cursor:pointer;
+  transition:0.3s;
+  border:2px solid transparent;
+}
+
+.goal-card:hover{
+  border-color:var(--accent);
+  transform:scale(1.02);
+}
+
+.goal-title{
+  font-size:22px;
+  font-weight:700;
+  color:var(--text);
+}
+
+.goal-details{
+  margin-top:20px;
+  display:none;
+  animation:fade 0.4s ease;
+}
+
+.goal-description{
+  font-size:18px;
+  margin-bottom:15px;
+  color:#444;
+}
+
+.status{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+.status button{
+  padding:8px 20px;
+  border-radius:25px;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.done{
+  background:#28a745;
+  color:white;
+}
+
+.not-done{
+  background:#dc3545;
+  color:white;
+}
+
+.status-indicator{
+  margin-top:15px;
+  font-weight:700;
+  font-size:18px;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>أهداف درس القوة الدافعة الكهربائية الحثية الحركية</h1>
+
+<div class="goal-card" onclick="toggleGoal(1)">
+  <div class="goal-title">
+    1. يعرف القوة الدافعة الحثية الحركية تعريفًا صحيحًا
+  </div>
+
+  <div class="goal-details" id="goal1">
+    <div class="goal-description">
+      يوضح أن القوة الدافعة الحثية الحركية تنشأ نتيجة حركة موصل داخل مجال مغناطيسي.
+    </div>
+
+    <div class="status">
+      <button class="done" onclick="setStatus(event,1,'تم')">تم</button>
+      <button class="not-done" onclick="setStatus(event,1,'لم يتم')">لم يتم</button>
+    </div>
+
+    <div class="status-indicator" id="status1"></div>
+  </div>
+</div>
+
+
+<div class="goal-card" onclick="toggleGoal(2)">
+  <div class="goal-title">
+    2. يستنتج العوامل المؤثرة في قانون القوة الدافعة الحثية
+  </div>
+
+  <div class="goal-details" id="goal2">
+    <div class="goal-description">
+      يحدد أن مقدار القوة يعتمد على شدة المجال المغناطيسي، طول السلك، وسرعته.
+    </div>
+
+    <div class="status">
+      <button class="done" onclick="setStatus(event,2,'تم')">تم</button>
+      <button class="not-done" onclick="setStatus(event,2,'لم يتم')">لم يتم</button>
+    </div>
+
+    <div class="status-indicator" id="status2"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+function toggleGoal(num){
+  let el=document.getElementById("goal"+num);
+  el.style.display= el.style.display==="block" ? "none":"block";
+}
+
+function setStatus(e,num,status){
+  e.stopPropagation();
+  document.getElementById("status"+num).innerText="حالة الهدف: "+status;
+}
+
+</script>
+
+</body>
+</html>

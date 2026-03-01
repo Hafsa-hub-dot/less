@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<title>نشاط الغلق الأول</title>
+
+<style>
+:root{
+--primary:#7A0019;
+--accent:#F7C600;
+--light:#F4F4F4;
+--correct:#1e8e3e;
+--wrong:#c62828;
+}
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-family:'Alexandria', sans-serif;
+background:white;
+overflow:hidden;
+}
+
+.header{
+background:var(--accent);
+padding:12px 40px;
+font-weight:700;
+font-size:18px;
+margin-bottom:20px;
+}
+
+.title{
+font-size:30px;
+font-weight:800;
+color:var(--primary);
+margin-bottom:8px;
+text-align:center;
+}
+
+.subtitle{
+font-size:17px;
+margin-bottom:25px;
+text-align:center;
+}
+
+.container{
+width:92%;
+max-width:1000px;
+text-align:center;
+}
+
+.words{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:30px;
+}
+
+.word{
+padding:12px 20px;
+background:var(--light);
+border:2px solid #222;
+cursor:grab;
+font-weight:600;
+transition:0.2s;
+}
+
+.word.correct{
+border-color:var(--correct);
+background:#e8f5e9;
+}
+
+.word.wrong{
+border-color:var(--wrong);
+background:#fdecea;
+}
+
+.dropzone{
+border:3px dashed var(--primary);
+min-height:100px;
+padding:20px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">غلق الهدف الأول – نشاط تكوين التعريف</div>
+
+<div class="container">
+
+<div class="title">كوّن تعريف القوة الدافعة الحثية الحركية</div>
+<div class="subtitle">اسحب العبارات المكوّنة من كلمتين بالترتيب الصحيح</div>
+
+<div class="words" id="words"></div>
+
+<div class="dropzone" id="dropzone">
+اسحب العبارات هنا
+</div>
+
+</div>
+
+<script>
+
+const correctOrder = [
+"خاصية تغير",
+"الفيض المغناطيسي",
+"نتيجة تحريك",
+"موصل في",
+"منطقة مجال",
+"مغناطيسي ثابت"
+];
+
+let wordsContainer = document.getElementById("words");
+let dropzone = document.getElementById("dropzone");
+
+let shuffled = [...correctOrder].sort(() => Math.random() - 0.5);
+
+shuffled.forEach(text => {
+let div = document.createElement("div");
+div.className = "word";
+div.draggable = true;
+div.innerText = text;
+wordsContainer.appendChild(div);
+});
+
+let dragged;
+
+document.addEventListener("dragstart", e => {
+if(e.target.classList.contains("word")){
+dragged = e.target;
+}
+});
+
+dropzone.addEventListener("dragover", e => e.preventDefault());
+
+dropzone.addEventListener("drop", e => {
+e.preventDefault();
+if(dragged){
+dropzone.appendChild(dragged);
+checkInstantFeedback();
+}
+});
+
+function checkInstantFeedback(){
+let placed = dropzone.querySelectorAll(".word");
+
+placed.forEach((word, index) => {
+word.classList.remove("correct","wrong");
+if(word.innerText === correctOrder[index]){
+word.classList.add("correct");
+}else{
+word.classList.add("wrong");
+}
+});
+}
+
+</script>
+
+</body>
+</html>

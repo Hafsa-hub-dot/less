@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>نشاط تفاعلي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0B1320;
+  --muted:#6B7280;
+  --line:#E8ECF2;
+  --bg:#F7F9FC;
+  --card:#FFFFFF;
+
+  --accent:#0B3C5D;
+  --accent2:#1CA7A6;
+
+  --glass: rgba(255,255,255,.72);
+  --shadow: 0 18px 60px rgba(11,19,32,.10);
+
+  --radius:28px;
+  --pad: clamp(16px, 2.8vw, 26px);
+  --w: min(1080px, 100%);
+
+  /* ===== تكبير الخطوط بشكل فخم ===== */
+  --fs-base: clamp(16px, 1.3vw, 18px);
+  --fs-title: clamp(22px, 2.1vw, 28px);
+  --fs-q: clamp(20px, 1.9vw, 26px);
+  --fs-btn: clamp(18px, 1.55vw, 22px);
+  --fs-meta: clamp(14px, 1.15vw, 16px);
+  --fs-pill: clamp(13px, 1.05vw, 15px);
+  --fs-timer: clamp(24px, 2.2vw, 30px);
+  --fs-table: clamp(15px, 1.2vw, 17px);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%; margin:0}
+
+body{
+  font-family:'Alexandria', sans-serif;
+  font-size: var(--fs-base);
+  background:
+    radial-gradient(980px 540px at 10% 12%, rgba(28,167,166,.12), transparent 62%),
+    radial-gradient(980px 540px at 88% 14%, rgba(11,60,93,.12), transparent 62%),
+    radial-gradient(980px 540px at 50% 96%, rgba(11,60,93,.07), transparent 62%),
+    var(--bg);
+  color:var(--ink);
+  overflow:hidden;
+}
+
+.shell{
+  height:100svh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.app{
+  width: var(--w);
+  background: var(--glass);
+  border:1px solid rgba(232,236,242,.86);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  border-radius: calc(var(--radius) + 6px);
+  padding: var(--pad);
+  overflow:hidden;
+}
+
+/* ===== Header ===== */
+.header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  padding: 8px 2px 16px 2px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width: 260px;
+}
+.badge{
+  width:46px;height:46px;border-radius:18px;
+  background: linear-gradient(135deg, rgba(11,60,93,.18), rgba(28,167,166,.18));
+  border:1px solid rgba(11,60,93,.18);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; color:var(--accent);
+  font-size: 18px;
+}
+.title{ text-align:right }
+.title .h{
+  font-weight:900;
+  font-size: var(--fs-title);
+  margin:0;
+  letter-spacing:.1px;
+  line-height:1.15;
+}
+.title .s{
+  font-weight:300;
+  font-size: var(--fs-meta);
+  color:var(--muted);
+  margin-top:8px;
+  line-height:1.7;
+}
+
+.topRight{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px;
+  flex:1;
+  min-width: 320px;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:flex-start;
+  overflow:hidden;
+  max-width: 420px;
+}
+.tabDot{
+  width:40px; height:40px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.80);
+  display:flex; align-items:center; justify-content:center;
+  font-size: var(--fs-pill);
+  color:var(--muted);
+  flex: 0 0 auto;
+  font-weight:800;
+}
+.tabDot.active{
+  border-color: rgba(11,60,93,.35);
+  color: var(--accent);
+  background: rgba(11,60,93,.08);
+  font-weight:900;
+}
+
+/* ===== Timer (أكبر + أفخم + أوضح) ===== */
+.timerCard{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 16px;
+  border-radius:26px;
+  border:1px solid rgba(232,236,242,.95);
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 14px 34px rgba(11,19,32,.08);
+  min-width: 320px;
+}
+.timerRing{
+  width:98px; height:98px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex: 0 0 auto;
+}
+.timerText{
+  position:absolute;
+  font-weight:900;
+  font-size: var(--fs-timer);
+  color:var(--accent);
+  letter-spacing:.3px;
+}
+.timerLabel{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width: 0;
+  flex:1;
+}
+.timerLabel .t1{
+  font-size: var(--fs-meta);
+  color:var(--muted);
+  font-weight:300;
+}
+.timerLabel .t2{
+  font-size: var(--fs-meta);
+  color:var(--accent);
+  font-weight:900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.progressBar{
+  height:12px;
+  width:100%;
+  border-radius:999px;
+  background: rgba(11,60,93,.08);
+  border:1px solid rgba(11,60,93,.10);
+  overflow:hidden;
+}
+.progressFill{
+  height:100%;
+  width:100%;
+  background: linear-gradient(90deg, rgba(28,167,166,.75), rgba(11,60,93,.75));
+  transform-origin:right center;
+  transform: scaleX(1);
+}
+
+.pulse .timerRing{ animation:pulse 1s ease-in-out infinite; }
+@keyframes pulse{
+  0%,100%{ transform:scale(1) }
+  50%{ transform:scale(1.07) }
+}
+svg{display:block}
+
+/* ===== Card ===== */
+.card{
+  background: rgba(255,255,255,.92);
+  border:1px solid rgba(232,236,242,.95);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.8vw, 28px);
+  min-height: clamp(380px, 50vh, 520px);
+  overflow:hidden;
+}
+
+.cardHead{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:12px;
+}
+
+.qTitle{
+  margin:0;
+  font-size: var(--fs-q);
+  font-weight:900;
+  line-height:1.8;
+}
+.qMeta{
+  color:var(--muted);
+  font-size: var(--fs-meta);
+  font-weight:300;
+  margin-top:10px;
+  line-height:1.9;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background: rgba(255,255,255,.84);
+  color: var(--muted);
+  font-size: var(--fs-pill);
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.actions{ margin-top:18px; display:grid; gap:12px }
+
+.btn{
+  width:100%;
+  padding:16px 16px;
+  border-radius:18px;
+  border:1px solid rgba(232,236,242,.95);
+  background:#fff;
+  cursor:pointer;
+  font-family:'Alexandria';
+  font-size: var(--fs-btn);
+  font-weight:900;
+  transition: transform .08s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  text-align:right;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover{
+  background: rgba(11,60,93,.04);
+  border-color: rgba(11,60,93,.22);
+  box-shadow: 0 12px 26px rgba(11,19,32,.07);
+}
+.btn:active{transform: scale(.99)}
+
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+
+.primary{
+  border:1px solid rgba(11,60,93,.22);
+  background: linear-gradient(180deg, rgba(11,60,93,.14), rgba(11,60,93,.06));
+  color: var(--accent);
+  font-weight:900;
+}
+
+.miniNote{
+  margin:14px 0 0 0;
+  color:var(--muted);
+  font-size: var(--fs-meta);
+  font-weight:300;
+  line-height:2;
+}
+
+/* ===== مكان الاسم (بلون مختلف واضح) ===== */
+.inputSection{
+  margin-top:14px;
+  padding:22px;
+  border-radius:26px;
+  background: linear-gradient(135deg, rgba(11,60,93,.98), rgba(28,167,166,.98));
+  box-shadow: 0 22px 54px rgba(11,60,93,.22);
+  border: 1px solid rgba(255,255,255,.22);
+}
+.inputTitle{
+  color:#ffffff;
+  font-size: clamp(16px, 1.25vw, 18px);
+  font-weight:900;
+  margin-bottom:14px;
+  letter-spacing:.2px;
+}
+.inputWrap{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 18px;
+  border-radius:20px;
+  background:#ffffff;
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+  border:1px solid rgba(232,236,242,.95);
+}
+.inputIcon{
+  width:46px; height:46px;
+  border-radius:18px;
+  display:flex; align-items:center; justify-content:center;
+  color: var(--accent);
+  background: rgba(11,60,93,.06);
+  border:1px solid rgba(11,60,93,.12);
+  font-weight:900;
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+.input{
+  width:100%;
+  border:none;
+  background:transparent;
+  font-family:'Alexandria';
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight:900;
+  outline:none;
+  color:#0B1320;
+}
+.input::placeholder{
+  color:#6B7280;
+  font-weight:500;
+}
+.inputSection:focus-within{
+  box-shadow: 0 26px 64px rgba(11,60,93,.26);
+}
+
+/* نتائج */
+.hidden{display:none !important}
+
+.resultsHead{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:14px;
+}
+.bigName{
+  margin:0;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight:900;
+}
+.scoreBox{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+}
+.scoreNum{
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight:900;
+  color:var(--accent);
+}
+.scoreCap{
+  font-size: var(--fs-meta);
+  color:var(--muted);
+  font-weight:300;
+}
+
+.table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+  border-radius:18px;
+  border:1px solid rgba(232,236,242,.95);
+}
+.table th, .table td{
+  padding:14px 12px;
+  font-size: var(--fs-table);
+  border-bottom:1px solid rgba(232,236,242,.95);
+  text-align:right;
+}
+.table th{
+  background: rgba(11,60,93,.05);
+  color: var(--accent);
+  font-weight:900;
+}
+.table tr:last-child td{border-bottom:none}
+
+.tagOk, .tagNo{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 12px;
+  border-radius:999px;
+  font-weight:900;
+  font-size: var(--fs-pill);
+}
+.tagOk{
+  border:1px solid rgba(28,167,166,.25);
+  background: rgba(28,167,166,.09);
+  color:#0F766E;
+}
+.tagNo{
+  border:1px solid rgba(11,60,93,.20);
+  background: rgba(11,60,93,.06);
+  color: var(--accent);
+}
+
+.footer{
+  margin-top:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size: var(--fs-meta);
+  font-weight:300;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 820px){
+  body{overflow:auto}
+  .shell{height:auto; min-height:100svh; align-items:flex-start}
+  .header{flex-direction:column; align-items:stretch}
+  .topRight{justify-content:space-between; min-width:unset}
+  .timerCard{min-width:unset; width:100%}
+  .tabs{max-width:unset}
+}
+@media (max-width: 420px){
+  .row2{grid-template-columns:1fr}
+  .timerRing{width:90px; height:90px}
+}
+</style>
+</head>
+
+<body>
+<div class="shell">
+  <div class="app">
+
+    <div class="header">
+      <div class="brand">
+        <div class="badge">Φ</div>
+        <div class="title">
+          <p class="h">نشاط تفاعلي</p>
+          <p class="s">كل سؤال زمنه 15 ثانية • انتقال تلقائي عند انتهاء الوقت</p>
+        </div>
+      </div>
+
+      <div class="topRight">
+        <div class="tabs" id="tabs"></div>
+
+        <div class="timerCard" id="timerCard">
+          <div class="timerRing" aria-label="مؤقت">
+            <svg width="98" height="98" viewBox="0 0 98 98">
+              <circle cx="49" cy="49" r="30" fill="none" stroke="rgba(11,60,93,.12)" stroke-width="11"></circle>
+              <circle id="ring" cx="49" cy="49" r="30" fill="none" stroke="rgba(11,60,93,.92)" stroke-width="11"
+                stroke-linecap="round"
+                transform="rotate(-90 49 49)"
+                stroke-dasharray="188.50"
+                stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="timerText" id="timerText">15</div>
+          </div>
+
+          <div class="timerLabel">
+            <div class="t1">المؤقت</div>
+            <div class="t2" id="timerHint">جاهزة للبدء</div>
+            <div class="progressBar" aria-hidden="true">
+              <div class="progressFill" id="bar"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- شاشة البداية -->
+    <div class="card" id="startScreen">
+      <div class="cardHead">
+        <div>
+          <h2 class="qTitle">ابدئي بإدخال الاسم</h2>
+          <div class="qMeta">سيظهر الاسم داخل شاشة النتائج النهائية</div>
+        </div>
+        <span class="pill">واجهة فخمة وبسيطة</span>
+      </div>
+
+      <div class="inputSection">
+        <div class="inputTitle">اسم الطالبة</div>
+        <div class="inputWrap">
+          <div class="inputIcon">✦</div>
+          <input class="input" id="studentName" placeholder="اكتبي الاسم هنا..." maxlength="40" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="startBtn">ابدئي النشاط</button>
+      </div>
+
+      <p class="miniNote">عند وصول المؤقت للصفر سيتم الانتقال تلقائيًا للسؤال التالي.</p>
+    </div>
+
+    <!-- شاشة الأسئلة -->
+    <div class="card hidden" id="quizScreen">
+      <div class="cardHead">
+        <div>
+          <h2 class="qTitle" id="qTitle"></h2>
+          <div class="qMeta" id="qMeta"></div>
+        </div>
+        <span class="pill" id="qType"></span>
+      </div>
+
+      <div id="qBody"></div>
+    </div>
+
+    <!-- شاشة النتائج -->
+    <div class="card hidden" id="resultScreen">
+      <div class="resultsHead">
+        <div>
+          <p class="bigName" id="nameOut"></p>
+          <div class="qMeta">تحليل الزمن والدقة لكل سؤال</div>
+        </div>
+        <div class="scoreBox">
+          <div class="scoreNum" id="scoreOut"></div>
+          <div class="scoreCap">الدرجة النهائية</div>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>السؤال</th>
+            <th>النوع</th>
+            <th>الزمن</th>
+            <th>النتيجة</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+
+      <div class="footer">
+        <span>Minimal فاخر</span>
+        <span>هاتف • تابلت • كمبيوتر</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ===== بنك الأسئلة ===== */
+const questions = [
+  {
+    type:"mcq",
+    label:"اختيار من متعدد",
+    question:"ماذا ينشأ عند تغيّر الفيض المغناطيسي؟",
+    options:["مجال كهربائي ثابت","قوة دافعة حثية","شحنة ثابتة","زيادة المقاومة"],
+    answer:1
+  },
+  {
+    type:"error",
+    label:"أوجد الخطأ",
+    question:"أوجد الخطأ: تعتمد القوة الدافعة الحثية على درجة الحرارة.",
+    answer:"خطأ"
+  },
+  {
+    type:"mcq",
+    label:"رموز",
+    question:"ما دلالة الرمز emf في موضوع الحث؟",
+    options:["شدة المجال المغناطيسي","القوة الدافعة الكهربائية الحثية","التيار الكهربائي","الفيض المغناطيسي"],
+    answer:1
+  },
+  {
+    type:"mcq",
+    label:"وحدات",
+    question:"ما وحدة القوة الدافعة الكهربائية الحثية؟",
+    options:["نيوتن","فولت","وات","تسلا"],
+    answer:1
+  },
+
+  /* ✅ تم حذف السؤال 5 القديم واستبداله بسؤال رمز من نفس الدرس */
+  {
+    type:"mcq",
+    label:"رموز",
+    question:"ما دلالة الرمز Φ في موضوع الحث؟",
+    options:["الفيض المغناطيسي","القوة الدافعة الكهربائية الحثية","شدة التيار الكهربائي","شدة المجال الكهربائي"],
+    answer:0
+  },
+
+  {
+    type:"mcq",
+    label:"اختيار من متعدد",
+    question:"أي عامل لا يؤثر على القوة الدافعة الحثية؟",
+    options:["شدة المجال المغناطيسي","سرعة حركة الموصل","لون السلك","طول الموصل"],
+    answer:2
+  }
+];
+
+const total = questions.length;
+let idx = 0;
+let timer = 15;
+let interval = null;
+let student = "";
+const results = [];
+
+const tabsEl = document.getElementById("tabs");
+const ring = document.getElementById("ring");
+const bar = document.getElementById("bar");
+const timerText = document.getElementById("timerText");
+const timerHint = document.getElementById("timerHint");
+const timerCard = document.getElementById("timerCard");
+
+const startScreen = document.getElementById("startScreen");
+const quizScreen = document.getElementById("quizScreen");
+const resultScreen = document.getElementById("resultScreen");
+
+const studentName = document.getElementById("studentName");
+const startBtn = document.getElementById("startBtn");
+
+const qTitle = document.getElementById("qTitle");
+const qMeta = document.getElementById("qMeta");
+const qType = document.getElementById("qType");
+const qBody = document.getElementById("qBody");
+
+const nameOut = document.getElementById("nameOut");
+const scoreOut = document.getElementById("scoreOut");
+const resultBody = document.getElementById("resultBody");
+
+/* تبويبات */
+function buildTabs(){
+  tabsEl.innerHTML = "";
+  for(let i=0;i<total;i++){
+    const d = document.createElement("div");
+    d.className = "tabDot" + (i===idx ? " active" : "");
+    d.textContent = (i+1);
+    tabsEl.appendChild(d);
+  }
+}
+function updateTabs(){
+  [...tabsEl.children].forEach((c,i)=> c.classList.toggle("active", i===idx));
+}
+
+/* مؤقت */
+const CIRC = 2*Math.PI*30; // r=30
+function setVisual(t){
+  const ratio = t/15;
+  const offset = CIRC * (1-ratio);
+  ring.style.strokeDasharray = CIRC.toFixed(2);
+  ring.style.strokeDashoffset = offset.toFixed(2);
+  bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+
+  if(resultScreen.classList.contains("hidden") && !quizScreen.classList.contains("hidden")){
+    timerHint.textContent = "سؤال " + (idx+1) + " • بقي " + t + " ث";
+  }
+}
+
+function startTimer(){
+  clearInterval(interval);
+  timer = 15;
+  timerText.textContent = timer;
+  timerCard.classList.remove("pulse");
+  setVisual(timer);
+
+  interval = setInterval(()=>{
+    timer--;
+    timerText.textContent = Math.max(timer,0);
+
+    if(timer <= 5) timerCard.classList.add("pulse");
+    setVisual(Math.max(timer,0));
+
+    if(timer <= 0){
+      submitAnswer(null);
+    }
+  },1000);
+}
+function stopTimer(){
+  clearInterval(interval);
+  timerCard.classList.remove("pulse");
+}
+
+/* عرض السؤال */
+function showQuiz(){
+  startScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  quizScreen.classList.remove("hidden");
+}
+
+function loadQuestion(){
+  const q = questions[idx];
+  showQuiz();
+  updateTabs();
+
+  qTitle.textContent = q.question;
+  qMeta.textContent = "سؤال " + (idx+1) + " من " + total;
+  qType.textContent = q.label;
+
+  qBody.innerHTML = "";
+
+  if(q.type === "mcq"){
+    const wrap = document.createElement("div");
+    wrap.className = "actions";
+    q.options.forEach((opt,i)=>{
+      const b = document.createElement("button");
+      b.className = "btn";
+      b.textContent = opt;
+      b.onclick = ()=> submitAnswer(i);
+      wrap.appendChild(b);
+    });
+    qBody.appendChild(wrap);
+  }
+
+  if(q.type === "error"){
+    const row = document.createElement("div");
+    row.className = "row2";
+
+    const b1 = document.createElement("button");
+    b1.className = "btn";
+    b1.textContent = "صحيح";
+    b1.onclick = ()=> submitAnswer("صحيح");
+
+    const b2 = document.createElement("button");
+    b2.className = "btn";
+    b2.textContent = "خطأ";
+    b2.onclick = ()=> submitAnswer("خطأ");
+
+    row.appendChild(b1);
+    row.appendChild(b2);
+    qBody.appendChild(row);
+  }
+
+  startTimer();
+}
+
+function isCorrect(q, given){
+  if(given === null) return false;
+  if(q.type === "mcq") return given === q.answer;
+  if(q.type === "error") return given === q.answer;
+  return false;
+}
+
+function submitAnswer(given){
+  stopTimer();
+  const q = questions[idx];
+  const spent = Math.min(15, Math.max(0, 15 - timer));
+  const correct = isCorrect(q, given);
+
+  results.push({ n: idx+1, typeLabel: q.label, time: spent, correct });
+
+  idx++;
+  if(idx < total){
+    loadQuestion();
+  }else{
+    showResults();
+  }
+}
+
+function showResults(){
+  quizScreen.classList.add("hidden");
+  resultScreen.classList.remove("hidden");
+  timerText.textContent = "0";
+  timerHint.textContent = "انتهى النشاط";
+  setVisual(0);
+
+  const score = results.reduce((a,r)=> a + (r.correct ? 1 : 0), 0);
+  nameOut.textContent = "الطالبة: " + (student || "بدون اسم");
+  scoreOut.textContent = score + " / " + total;
+
+  resultBody.innerHTML = "";
+  results.forEach(r=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${r.n}</td>
+      <td>${r.typeLabel}</td>
+      <td>${r.time} ثانية</td>
+      <td>${r.correct ? '<span class="tagOk">صحيح</span>' : '<span class="tagNo">خطأ</span>'}</td>
+    `;
+    resultBody.appendChild(tr);
+  });
+}
+
+/* بدء */
+buildTabs();
+setVisual(15);
+
+startBtn.onclick = ()=>{
+  student = (studentName.value || "").trim();
+  idx = 0;
+  results.length = 0;
+  buildTabs();
+  timerHint.textContent = "جاهزة للبدء";
+  loadQuestion();
+};
+</script>
+</body>
+</html>
